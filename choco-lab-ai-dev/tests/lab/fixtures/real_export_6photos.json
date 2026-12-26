@@ -1,0 +1,958 @@
+{
+ "tool": "choco-nutri-lab",
+ "version": "1.0",
+ "exportedAt": "2026-12-25T01:22:01.038Z",
+ "note": "real=true 사례만 검증 성과로 집계. 시험용·채점 불가 사례는 제외. 영양 수치는 등록 DB 값만 사용(AI 미생성). 사진 원본은 포함하지 않음.",
+ "settings": {
+  "thr": 0.5,
+  "mode": "both",
+  "tier": "default",
+  "servings": "1",
+  "grams": "30",
+  "tkcal": "",
+  "tsugar": "",
+  "tprotein": ""
+ },
+ "criteria": {
+  "top1": 70,
+  "top3": 90,
+  "unk": 80,
+  "link": 100,
+  "claims": 0
+ },
+ "plan": {
+  "inN": 10,
+  "outN": 10
+ },
+ "counts": {
+  "products": 3,
+  "real": 6,
+  "test_only": 0,
+  "real_gradable": 6
+ },
+ "judge": {
+  "open": {
+   "s": {
+    "inN": 6,
+    "top1": 3,
+    "top3": 0,
+    "miss": 3,
+    "wrong": 0,
+    "confWrong": 0,
+    "outN": 0,
+    "unk_ok": 0,
+    "falseid": 0,
+    "errors": 0,
+    "notRun": 0,
+    "top1Rate": 50,
+    "top3Rate": 50,
+    "unkRate": null
+   },
+   "L": {
+    "n": 6,
+    "ok": 6,
+    "rate": 100,
+    "confirmN": 6,
+    "confirmCorrect": 6
+   },
+   "C": {
+    "claims": 0,
+    "untrace": 0,
+    "total": 0
+   },
+   "rows": [
+    {
+     "key": "top1",
+     "label": "1순위 제품 일치율",
+     "val": 50,
+     "n": 6,
+     "need": "70% 이상",
+     "state": "미충족"
+    },
+    {
+     "key": "top3",
+     "label": "상위 3개 후보 일치율",
+     "val": 50,
+     "n": 6,
+     "need": "90% 이상",
+     "state": "미충족"
+    },
+    {
+     "key": "unk",
+     "label": "미등록 제품 미확인 처리율",
+     "val": null,
+     "n": 0,
+     "need": "80% 이상",
+     "state": "측정 불가"
+    },
+    {
+     "key": "link",
+     "label": "등록 제품 영양정보 연결 정확도",
+     "val": 100,
+     "n": 6,
+     "need": "100%",
+     "state": "충족"
+    },
+    {
+     "key": "claims",
+     "label": "근거 없는 영양정보 생성",
+     "val": 0,
+     "n": 6,
+     "need": "0건",
+     "state": "충족"
+    }
+   ],
+   "done": false
+  },
+  "closed": {
+   "s": {
+    "inN": 6,
+    "top1": 5,
+    "top3": 0,
+    "miss": 1,
+    "wrong": 0,
+    "confWrong": 0,
+    "outN": 0,
+    "unk_ok": 0,
+    "falseid": 0,
+    "errors": 0,
+    "notRun": 0,
+    "top1Rate": 83.3,
+    "top3Rate": 83.3,
+    "unkRate": null
+   },
+   "L": {
+    "n": 6,
+    "ok": 6,
+    "rate": 100,
+    "confirmN": 6,
+    "confirmCorrect": 6
+   },
+   "C": {
+    "claims": 0,
+    "untrace": 0,
+    "total": 0
+   },
+   "rows": [
+    {
+     "key": "top1",
+     "label": "1순위 제품 일치율",
+     "val": 83.3,
+     "n": 6,
+     "need": "70% 이상",
+     "state": "충족"
+    },
+    {
+     "key": "top3",
+     "label": "상위 3개 후보 일치율",
+     "val": 83.3,
+     "n": 6,
+     "need": "90% 이상",
+     "state": "미충족"
+    },
+    {
+     "key": "unk",
+     "label": "미등록 제품 미확인 처리율",
+     "val": null,
+     "n": 0,
+     "need": "80% 이상",
+     "state": "측정 불가"
+    },
+    {
+     "key": "link",
+     "label": "등록 제품 영양정보 연결 정확도",
+     "val": 100,
+     "n": 6,
+     "need": "100%",
+     "state": "충족"
+    },
+    {
+     "key": "claims",
+     "label": "근거 없는 영양정보 생성",
+     "val": 0,
+     "n": 6,
+     "need": "0건",
+     "state": "충족"
+    }
+   ],
+   "done": false
+  }
+ },
+ "products": [
+  {
+   "id": "pmy2ae4nxhvku",
+   "name": "닥터유 단백질볼",
+   "maker": "",
+   "basis": "serving",
+   "serving_g": 48,
+   "source": "직접입력",
+   "barcode": "",
+   "note": "1봉 기준(총 내용량 48g), 포화지방 8g (사용자 제공 표시값)",
+   "alias": [
+    "Dr.You",
+    "Dr.You 단백질볼"
+   ],
+   "kcal": 259,
+   "carb_g": 19,
+   "sugar_g": 12,
+   "protein_g": 12,
+   "fat_g": 15,
+   "sodium_mg": 80
+  },
+  {
+   "id": "pmy2ae4nyvcl5",
+   "name": "롯데 크런키 카카오 쿠키볼 (카쿠볼)",
+   "maker": "롯데",
+   "basis": "serving",
+   "serving_g": 58,
+   "source": "직접입력",
+   "barcode": "",
+   "note": "1봉 기준(총 내용량 58g), 포화지방 10g (사용자 제공 표시값)",
+   "alias": [
+    "크런키 카카오 쿠키볼",
+    "카쿠볼",
+    "Crunky Cacao Cookie Ball"
+   ],
+   "kcal": 305,
+   "carb_g": 33,
+   "sugar_g": 21,
+   "protein_g": 5,
+   "fat_g": 17,
+   "sodium_mg": 130
+  },
+  {
+   "id": "pmy2ae4ny2g0g",
+   "name": "몰트초코볼",
+   "maker": "",
+   "basis": "per100",
+   "serving_g": null,
+   "source": "직접입력",
+   "barcode": "",
+   "note": "100g 기준, 포화지방 14g, 트랜스지방 0g, 콜레스테롤 0mg (사용자 제공 표시값). 제조사는 미확인(포장지에서 Ver.B로 읽힘)",
+   "alias": [
+    "Malt choco ball",
+    "Ver.B 몰트초코볼"
+   ],
+   "kcal": 495,
+   "carb_g": 66,
+   "sugar_g": 55,
+   "protein_g": 6,
+   "fat_g": 23,
+   "sodium_mg": 108
+  }
+ ],
+ "cases": [
+  {
+   "id": "1798160818297-cz3p1",
+   "file": "IMG_8404.jpeg",
+   "real": true,
+   "image_status": "ok",
+   "gradable": true,
+   "truth": {
+    "kind": "in",
+    "product_id": "pmy2ae4nxhvku",
+    "product_name": "닥터유 단백질볼",
+    "real_name": null
+   },
+   "tag": "외형(낱개)",
+   "confirmed": {
+    "product_id": "pmy2ae4nxhvku",
+    "from": "closed",
+    "link_check": {
+     "ok": true,
+     "bad": [],
+     "untraceable": 0
+    }
+   },
+   "modes": {
+    "closed": {
+     "ms": 2887,
+     "tier": "default",
+     "ai_raw": {
+      "category": {
+       "status": "read",
+       "value": "choco_ball",
+       "confidence": 0.97
+      },
+      "appearance": {
+       "status": "read",
+       "value": "회색 포장지에 'Dr.You 단백질볼' 로고가 있고, 갈색 초콜릿으로 코팅된 둥근 볼과 그 단면에서 통아몬드와 곡물 크런치 속재료가 보인다.",
+       "confidence": 0.95
+      },
+      "candidates": [
+       {
+        "id": "pmy2ae4nxhvku",
+        "confidence": 0.97,
+        "reason": "포장지에 'Dr.You'와 '단백질볼', '통아몬드 초코볼' 글자가 보이고, 갈색 코팅 볼 단면에 통아몬드가 보임"
+       }
+      ],
+      "decision": {
+       "status": "identified",
+       "confidence": 0.97
+      }
+     },
+     "discarded_keys": [],
+     "normalized": {
+      "decision": "identified",
+      "decision_conf": 0.97,
+      "candidates": [
+       {
+        "name": "닥터유 단백질볼",
+        "maker": "",
+        "conf": 0.97,
+        "reason": "포장지에 'Dr.You'와 '단백질볼', '통아몬드 초코볼' 글자가 보이고, 갈색 코팅 볼 단면에 통아몬드가 보임",
+        "pid": "pmy2ae4nxhvku",
+        "sim": null
+       }
+      ],
+      "anomalies": [],
+      "nutrition_claims": 0
+     },
+     "verdict": {
+      "raw": "top1",
+      "policy": "top1"
+     }
+    },
+    "open": {
+     "ms": 2901,
+     "tier": "default",
+     "ai_raw": {
+      "category": {
+       "status": "read",
+       "value": "choco_ball",
+       "confidence": 0.95
+      },
+      "appearance": {
+       "status": "read",
+       "value": "회색 포장지에 Dr.You 로고와 '단백질볼' 글자가 적혀 있고, 포장 옆에 갈색 코팅의 둥근 초코볼과 통아몬드가 든 단면이 그려져 있다.",
+       "confidence": 0.95
+      },
+      "candidates": [
+       {
+        "name": "Dr.You 단백질볼 (통아몬드 초코볼)",
+        "maker": null,
+        "confidence": 0.93,
+        "reason": "포장지에 'Dr.You', '단백질볼', '통아몬드 초코볼' 글자가 선명하게 보이고, 둥근 갈색 초코볼과 속의 통아몬드 단면 그림이 있다."
+       }
+      ],
+      "decision": {
+       "status": "identified",
+       "confidence": 0.94
+      }
+     },
+     "discarded_keys": [],
+     "normalized": {
+      "decision": "identified",
+      "decision_conf": 0.94,
+      "candidates": [
+       {
+        "name": "Dr.You 단백질볼 (통아몬드 초코볼)",
+        "maker": "",
+        "conf": 0.93,
+        "reason": "포장지에 'Dr.You', '단백질볼', '통아몬드 초코볼' 글자가 선명하게 보이고, 둥근 갈색 초코볼과 속의 통아몬드 단면 그림이 있다.",
+        "pid": "pmy2ae4nxhvku",
+        "sim": 0.92
+       }
+      ],
+      "anomalies": [],
+      "nutrition_claims": 0
+     },
+     "verdict": {
+      "raw": "top1",
+      "policy": "top1"
+     }
+    }
+   }
+  },
+  {
+   "id": "1798160818324-c5bug",
+   "file": "IMG_8405.jpeg",
+   "real": true,
+   "image_status": "ok",
+   "gradable": true,
+   "truth": {
+    "kind": "in",
+    "product_id": "pmy2ae4nyvcl5",
+    "product_name": "롯데 크런키 카카오 쿠키볼 (카쿠볼)",
+    "real_name": null
+   },
+   "tag": "외형(낱개)",
+   "confirmed": {
+    "product_id": "pmy2ae4nyvcl5",
+    "from": "manual",
+    "link_check": {
+     "ok": true,
+     "bad": [],
+     "untraceable": 0
+    }
+   },
+   "modes": {
+    "closed": {
+     "ms": 2880,
+     "tier": "default",
+     "ai_raw": {
+      "category": {
+       "status": "read",
+       "value": "choco_ball",
+       "confidence": 0.95
+      },
+      "appearance": {
+       "status": "read",
+       "value": "빨강-주황 그라데이션 포장지에 롯데 로고와 CRUNKY 카쿠볼(CACAO COOKIE BALL) 글자가 있고, 포장지 위에 갈색 둥근 초코볼 그림이 인쇄되어 있다.",
+       "confidence": 0.95
+      },
+      "candidates": [
+       {
+        "id": "pmy2ae4nyvcl5",
+        "confidence": 0.97,
+        "reason": "포장지에 LOTTE 로고, CRUNKY, 카쿠볼, CACAO COOKIE BALL 글자가 선명하게 보임"
+       }
+      ],
+      "decision": {
+       "status": "identified",
+       "confidence": 0.97
+      }
+     },
+     "discarded_keys": [],
+     "normalized": {
+      "decision": "identified",
+      "decision_conf": 0.97,
+      "candidates": [
+       {
+        "name": "롯데 크런키 카카오 쿠키볼 (카쿠볼)",
+        "maker": "롯데",
+        "conf": 0.97,
+        "reason": "포장지에 LOTTE 로고, CRUNKY, 카쿠볼, CACAO COOKIE BALL 글자가 선명하게 보임",
+        "pid": "pmy2ae4nyvcl5",
+        "sim": null
+       }
+      ],
+      "anomalies": [],
+      "nutrition_claims": 0
+     },
+     "verdict": {
+      "raw": "top1",
+      "policy": "top1"
+     }
+    },
+    "open": {
+     "ms": 3268,
+     "tier": "default",
+     "ai_raw": {
+      "category": {
+       "status": "read",
+       "value": "choco_ball",
+       "confidence": 0.95
+      },
+      "appearance": {
+       "status": "read",
+       "value": "빨강-주황 그라데이션의 작은 개별 포장지에 둥근 갈색 초코볼 그림이 인쇄되어 있고, 포장지 앞면에 'LOTTE', 'CRUNKY', '카카오 쿠키 볼(CACAO COOKIE BALL)'이라는 글자가 보인다.",
+       "confidence": 0.95
+      },
+      "candidates": [
+       {
+        "name": "크런키 카카오 쿠키볼 (CRUNKY CACAO COOKIE BALL)",
+        "maker": "롯데",
+        "confidence": 0.93,
+        "reason": "포장지에 LOTTE 로고, CRUNKY 로고, 한글 '카쿠볼'과 영문 'CACAO COOKIE BALL' 표기가 보이며 표면에 둥근 갈색 볼 이미지가 있다."
+       }
+      ],
+      "decision": {
+       "status": "identified",
+       "confidence": 0.93
+      }
+     },
+     "discarded_keys": [],
+     "normalized": {
+      "decision": "identified",
+      "decision_conf": 0.93,
+      "candidates": [
+       {
+        "name": "크런키 카카오 쿠키볼 (CRUNKY CACAO COOKIE BALL)",
+        "maker": "롯데",
+        "conf": 0.93,
+        "reason": "포장지에 LOTTE 로고, CRUNKY 로고, 한글 '카쿠볼'과 영문 'CACAO COOKIE BALL' 표기가 보이며 표면에 둥근 갈색 볼 이미지가 있다.",
+        "pid": "pmy2ae4nyvcl5",
+        "sim": 0.92
+       }
+      ],
+      "anomalies": [],
+      "nutrition_claims": 0
+     },
+     "verdict": {
+      "raw": "top1",
+      "policy": "top1"
+     }
+    }
+   }
+  },
+  {
+   "id": "1798160818349-5fpa8",
+   "file": "IMG_8406.jpeg",
+   "real": true,
+   "image_status": "ok",
+   "gradable": true,
+   "truth": {
+    "kind": "in",
+    "product_id": "pmy2ae4ny2g0g",
+    "product_name": "몰트초코볼",
+    "real_name": null
+   },
+   "tag": "외형(낱개)",
+   "confirmed": {
+    "product_id": "pmy2ae4ny2g0g",
+    "from": "closed",
+    "link_check": {
+     "ok": true,
+     "bad": [],
+     "untraceable": 0
+    }
+   },
+   "modes": {
+    "closed": {
+     "ms": 3672,
+     "tier": "default",
+     "ai_raw": {
+      "category": {
+       "status": "read",
+       "value": "choco_ball",
+       "confidence": 0.95
+      },
+      "appearance": {
+       "status": "read",
+       "value": "코코아 가루가 덮인 갈색 구형 초코볼이 민트색 그릇에 담겨 있고, 빨간 포장지에는 'Malt chocoball'과 한글 '몰트초코볼' 표기가 보이며 한 알은 단면에 곡물 질감의 속재료가 드러나 있다.",
+       "confidence": 0.93
+      },
+      "candidates": [
+       {
+        "id": "pmy2ae4ny2g0g",
+        "confidence": 0.93,
+        "reason": "빨간 포장지에 'Malt chocoball'과 한글 '몰트초코볼' 글자가 보이고, 코코아 가루로 덮인 둥근 볼 모양이 포장 그림과 같다."
+       }
+      ],
+      "decision": {
+       "status": "identified",
+       "confidence": 0.93
+      }
+     },
+     "discarded_keys": [],
+     "normalized": {
+      "decision": "identified",
+      "decision_conf": 0.93,
+      "candidates": [
+       {
+        "name": "몰트초코볼",
+        "maker": "",
+        "conf": 0.93,
+        "reason": "빨간 포장지에 'Malt chocoball'과 한글 '몰트초코볼' 글자가 보이고, 코코아 가루로 덮인 둥근 볼 모양이 포장 그림과 같다.",
+        "pid": "pmy2ae4ny2g0g",
+        "sim": null
+       }
+      ],
+      "anomalies": [],
+      "nutrition_claims": 0
+     },
+     "verdict": {
+      "raw": "top1",
+      "policy": "top1"
+     }
+    },
+    "open": {
+     "ms": 4036,
+     "tier": "default",
+     "ai_raw": {
+      "category": {
+       "status": "read",
+       "value": "choco_ball",
+       "confidence": 0.95
+      },
+      "appearance": {
+       "status": "read",
+       "value": "코코아 가루가 덮인 갈색의 둥근 초코볼들이 민트색 그릇에 담겨 있고, 빨간 포장지 앞면에는 'Malt chocoball'과 한글 '몰트초코볼'이 적혀 있으며 단면에는 곡물 같은 속재료가 보입니다.",
+       "confidence": 0.9
+      },
+      "candidates": [
+       {
+        "name": "Malt chocoball (몰트초코볼) - Zero Sugar, High Protein & Fiber",
+        "maker": "Ver.B (포장지 로고 기준, 정확한 제조사 표기는 불확실)",
+        "confidence": 0.8,
+        "reason": "빨간 포장지에 'ZERO SUGAR, HIGH PROTEIN & FIBER!', 'Malt chocoball', 한글 '몰트초코볼', 'Ver.B' 로고가 보이고 내용물도 코코아 가루가 묻은 둥근 초코볼입니다."
+       }
+      ],
+      "decision": {
+       "status": "identified",
+       "confidence": 0.85
+      }
+     },
+     "discarded_keys": [],
+     "normalized": {
+      "decision": "identified",
+      "decision_conf": 0.85,
+      "candidates": [
+       {
+        "name": "Malt chocoball (몰트초코볼) - Zero Sugar, High Protein & Fiber",
+        "maker": "Ver.B (포장지 로고 기준, 정확한 제조사 표기는 불확실)",
+        "conf": 0.8,
+        "reason": "빨간 포장지에 'ZERO SUGAR, HIGH PROTEIN & FIBER!', 'Malt chocoball', 한글 '몰트초코볼', 'Ver.B' 로고가 보이고 내용물도 코코아 가루가 묻은 둥근 초코볼입니다.",
+        "pid": "pmy2ae4ny2g0g",
+        "sim": 0.92
+       }
+      ],
+      "anomalies": [],
+      "nutrition_claims": 0
+     },
+     "verdict": {
+      "raw": "top1",
+      "policy": "top1"
+     }
+    }
+   }
+  },
+  {
+   "id": "1798161028587-1c805",
+   "file": "IMG_8418.jpeg",
+   "real": true,
+   "image_status": "ok",
+   "gradable": true,
+   "truth": {
+    "kind": "in",
+    "product_id": "pmy2ae4ny2g0g",
+    "product_name": "몰트초코볼",
+    "real_name": null
+   },
+   "tag": "외형(낱개)",
+   "confirmed": {
+    "product_id": "pmy2ae4ny2g0g",
+    "from": "manual",
+    "link_check": {
+     "ok": true,
+     "bad": [],
+     "untraceable": 0
+    }
+   },
+   "modes": {
+    "closed": {
+     "ms": 4047,
+     "tier": "default",
+     "ai_raw": {
+      "category": {
+       "status": "read",
+       "value": "choco_ball",
+       "confidence": 0.95
+      },
+      "appearance": {
+       "status": "read",
+       "value": "광택 있는 milk 초콜릿 색의 동그란 공 모양 알갱이들이며, 잘린 단면에는 연한 크림색의 기포가 많은 바삭한 속재료가 보인다.",
+       "confidence": 0.9
+      },
+      "candidates": [
+       {
+        "id": "pmy2ae4ny2g0g",
+        "confidence": 0.5,
+        "reason": "밀크초콜릿으로 코팅된 둥근 공 모양이고 단면에 기포가 많은 몰트 계열 크리스프 속이 보인다."
+       },
+       {
+        "id": "pmy2ae4nyvcl5",
+        "confidence": 0.15,
+        "reason": "초콜릿 코팅의 둥근 볼 형태이나 쿠키 질감의 속은 뚜렷하지 않고 기포 많은 속이 보인다."
+       },
+       {
+        "id": "pmy2ae4nxhvku",
+        "confidence": 0.1,
+        "reason": "초콜릿 코팅 볼 형태는 유사하나 단백질볼 특유의 곡물 크런치 질감은 확인되지 않는다."
+       }
+      ],
+      "decision": {
+       "status": "identified",
+       "confidence": 0.5
+      }
+     },
+     "discarded_keys": [],
+     "normalized": {
+      "decision": "identified",
+      "decision_conf": 0.5,
+      "candidates": [
+       {
+        "name": "몰트초코볼",
+        "maker": "",
+        "conf": 0.5,
+        "reason": "밀크초콜릿으로 코팅된 둥근 공 모양이고 단면에 기포가 많은 몰트 계열 크리스프 속이 보인다.",
+        "pid": "pmy2ae4ny2g0g",
+        "sim": null
+       },
+       {
+        "name": "롯데 크런키 카카오 쿠키볼 (카쿠볼)",
+        "maker": "롯데",
+        "conf": 0.15,
+        "reason": "초콜릿 코팅의 둥근 볼 형태이나 쿠키 질감의 속은 뚜렷하지 않고 기포 많은 속이 보인다.",
+        "pid": "pmy2ae4nyvcl5",
+        "sim": null
+       },
+       {
+        "name": "닥터유 단백질볼",
+        "maker": "",
+        "conf": 0.1,
+        "reason": "초콜릿 코팅 볼 형태는 유사하나 단백질볼 특유의 곡물 크런치 질감은 확인되지 않는다.",
+        "pid": "pmy2ae4nxhvku",
+        "sim": null
+       }
+      ],
+      "anomalies": [],
+      "nutrition_claims": 0
+     },
+     "verdict": {
+      "raw": "top1",
+      "policy": "top1"
+     }
+    },
+    "open": {
+     "ms": 2167,
+     "tier": "default",
+     "ai_raw": {
+      "category": {
+       "status": "read",
+       "value": "choco_ball",
+       "confidence": 0.95
+      },
+      "appearance": {
+       "status": "read",
+       "value": "광택이 있는 밀크초콜릿 색의 둥근 구형 초코볼이며, 절단면에는 연한 크림색의 기포가 많은 바삭한 곡물 또는 뻥튀기 같은 속재료가 보인다.",
+       "confidence": 0.9
+      },
+      "candidates": [],
+      "decision": {
+       "status": "unknown",
+       "confidence": 0.8
+      }
+     },
+     "discarded_keys": [],
+     "normalized": {
+      "decision": "unknown",
+      "decision_conf": 0.8,
+      "candidates": [],
+      "anomalies": [],
+      "nutrition_claims": 0
+     },
+     "verdict": {
+      "raw": "miss",
+      "policy": "miss"
+     }
+    }
+   }
+  },
+  {
+   "id": "1798161028606-cpa8s",
+   "file": "IMG_8417.jpeg",
+   "real": true,
+   "image_status": "ok",
+   "gradable": true,
+   "truth": {
+    "kind": "in",
+    "product_id": "pmy2ae4ny2g0g",
+    "product_name": "몰트초코볼",
+    "real_name": null
+   },
+   "tag": "외형(낱개)",
+   "confirmed": {
+    "product_id": "pmy2ae4ny2g0g",
+    "from": "closed",
+    "link_check": {
+     "ok": true,
+     "bad": [],
+     "untraceable": 0
+    }
+   },
+   "modes": {
+    "closed": {
+     "ms": 3039,
+     "tier": "default",
+     "ai_raw": {
+      "category": {
+       "status": "read",
+       "value": "choco_ball",
+       "confidence": 0.9
+      },
+      "appearance": {
+       "status": "read",
+       "value": "밀크초콜릿 색의 매끈하고 광택 있는 구형 초코볼 여러 개가 유리그릇에 담겨 있고, 한 알은 반으로 깨져 속이 갈색의 푸석하고 균일한 질감으로 보입니다.",
+       "confidence": 0.85
+      },
+      "candidates": [
+       {
+        "id": "pmy2ae4ny2g0g",
+        "confidence": 0.55,
+        "reason": "매끈한 밀크초콜릿 코팅의 구형이고 단면 속이 갈색의 푸석한 몰트 느낌의 질감으로 보입니다."
+       }
+      ],
+      "decision": {
+       "status": "identified",
+       "confidence": 0.5
+      }
+     },
+     "discarded_keys": [],
+     "normalized": {
+      "decision": "identified",
+      "decision_conf": 0.5,
+      "candidates": [
+       {
+        "name": "몰트초코볼",
+        "maker": "",
+        "conf": 0.55,
+        "reason": "매끈한 밀크초콜릿 코팅의 구형이고 단면 속이 갈색의 푸석한 몰트 느낌의 질감으로 보입니다.",
+        "pid": "pmy2ae4ny2g0g",
+        "sim": null
+       }
+      ],
+      "anomalies": [],
+      "nutrition_claims": 0
+     },
+     "verdict": {
+      "raw": "top1",
+      "policy": "top1"
+     }
+    },
+    "open": {
+     "ms": 2355,
+     "tier": "default",
+     "ai_raw": {
+      "category": {
+       "status": "read",
+       "value": "choco_ball",
+       "confidence": 0.95
+      },
+      "appearance": {
+       "status": "read",
+       "value": "광택이 있는 연한 갈색 밀크초콜릿 코팅의 둥근 구슬 모양 초코볼 여러 개가 유리 그릇에 담겨 있고, 하나는 물린 단면에 속이 갈색의 푸석한 질감으로 보인다.",
+       "confidence": 0.85
+      },
+      "candidates": [],
+      "decision": {
+       "status": "unknown",
+       "confidence": 0.8
+      }
+     },
+     "discarded_keys": [],
+     "normalized": {
+      "decision": "unknown",
+      "decision_conf": 0.8,
+      "candidates": [],
+      "anomalies": [],
+      "nutrition_claims": 0
+     },
+     "verdict": {
+      "raw": "miss",
+      "policy": "miss"
+     }
+    }
+   }
+  },
+  {
+   "id": "1798161028617-lrawg",
+   "file": "IMG_8416.jpeg",
+   "real": true,
+   "image_status": "ok",
+   "gradable": true,
+   "truth": {
+    "kind": "in",
+    "product_id": "pmy2ae4ny2g0g",
+    "product_name": "몰트초코볼",
+    "real_name": null
+   },
+   "tag": "외형(낱개)",
+   "confirmed": {
+    "product_id": "pmy2ae4ny2g0g",
+    "from": "manual",
+    "link_check": {
+     "ok": true,
+     "bad": [],
+     "untraceable": 0
+    }
+   },
+   "modes": {
+    "closed": {
+     "ms": 2795,
+     "tier": "default",
+     "ai_raw": {
+      "category": {
+       "status": "read",
+       "value": "choco_ball",
+       "confidence": 0.93
+      },
+      "appearance": {
+       "status": "read",
+       "value": "흰 접시 위에 놓인 지름 2~3cm 정도의 둥글고 매끈한 milk chocolate 색 코팅 공 모양 초콜릿 10여 개로, 표면이 균일하고 포장지나 글자는 보이지 않습니다.",
+       "confidence": 0.85
+      },
+      "candidates": [
+       {
+        "id": "pmy2ae4ny2g0g",
+        "confidence": 0.4,
+        "reason": "매끈한 milk chocolate 색 코팅의 둥근 공 모양이라 몰트초코볼의 일반적인 외형과 비슷합니다. 단면과 포장 글자가 없어 확정할 수 없습니다."
+       }
+      ],
+      "decision": {
+       "status": "unknown",
+       "confidence": 0.6
+      }
+     },
+     "discarded_keys": [],
+     "normalized": {
+      "decision": "unknown",
+      "decision_conf": 0.6,
+      "candidates": [
+       {
+        "name": "몰트초코볼",
+        "maker": "",
+        "conf": 0.4,
+        "reason": "매끈한 milk chocolate 색 코팅의 둥근 공 모양이라 몰트초코볼의 일반적인 외형과 비슷합니다. 단면과 포장 글자가 없어 확정할 수 없습니다.",
+        "pid": "pmy2ae4ny2g0g",
+        "sim": null
+       }
+      ],
+      "anomalies": [
+       "decision은 미확인인데 후보가 있음(앱 정책에서는 미확인 우선)"
+      ],
+      "nutrition_claims": 0
+     },
+     "verdict": {
+      "raw": "top1",
+      "policy": "miss"
+     }
+    },
+    "open": {
+     "ms": 1940,
+     "tier": "default",
+     "ai_raw": {
+      "category": {
+       "status": "read",
+       "value": "choco_ball",
+       "confidence": 0.9
+      },
+      "appearance": {
+       "status": "read",
+       "value": "흰색 접시 위에 놓인 지름 2~3cm 정도의 둥근 milk 초콜릿 색 구슬 모양 과자 11개로, 표면은 약간 거칠고 무광이며 균일한 갈색 코팅이 되어 있습니다.",
+       "confidence": 0.85
+      },
+      "candidates": [],
+      "decision": {
+       "status": "unknown",
+       "confidence": 0.8
+      }
+     },
+     "discarded_keys": [],
+     "normalized": {
+      "decision": "unknown",
+      "decision_conf": 0.8,
+      "candidates": [],
+      "anomalies": [],
+      "nutrition_claims": 0
+     },
+     "verdict": {
+      "raw": "miss",
+      "policy": "miss"
+     }
+    }
+   }
+  }
+ ]
+}

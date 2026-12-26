@@ -1,0 +1,2 @@
+{"suites":{"test.py":65,"test2.py":30,"test3.py":34,"test4.py":39,"test5.py":77},"total":245,
+ "note":"기존 기능 보존 기준선. 테스트 수가 줄거나 실패가 있으면 run_all.py가 실패로 종료한다. 사양 변경으로 테스트를 바꿀 때는 사유를 CHANGELOG에 적고 이 파일을 함께 갱신한다."}

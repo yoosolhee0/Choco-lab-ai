@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHOCO-LAB-AI 이미지 인식 검증 도구</title>
+<meta name="claude:search" content="실제 초콜릿·초코볼 제품 사진을 올리고 정답을 적어 두면 AI가 읽은 브랜드, 제품명, 바코드, 포장 글자를 항목별로 채점하는 개발용 검증 도구입니다. 정확도, 응답 시간, 실패 사례를 기록하고 보고서를 만듭니다. 기존 CHOCO-LAB-AI 앱과 데이터는 사용하지 않습니다.">
+<style>
+:root{--bg:#faf7f4;--fg:#2b211c;--mut:#7a6a60;--card:#fff;--line:#e6dcd4;--ok:#1d7a46;--ng:#b3261e;--wa:#a35a00;--na:#6b6b6b;--ac:#6b3f2a}
+@media(prefers-color-scheme:dark){:root{--bg:#1d1714;--fg:#f0e8e2;--mut:#b4a59b;--card:#2a211d;--line:#43362f;--ok:#5fcf94;--ng:#ff8a80;--wa:#ffb74d;--na:#aaa;--ac:#e0a98a}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,"Noto Sans KR",sans-serif;background:var(--bg);color:var(--fg);padding:12px;max-width:860px;margin-inline:auto}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+h1{font-size:18px;margin:4px 0}h2{font-size:15px;margin:0 0 6px}.sub,.note{color:var(--mut);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+button,label.btn{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--ac);background:transparent;color:var(--ac);font:inherit;cursor:pointer;display:inline-flex;align-items:center;margin:3px 4px 3px 0}
+button.pri{background:var(--ac);color:var(--card)}button:disabled{opacity:.45}input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+input[type=text],input[type=number],select{min-height:40px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}.grid label{font-size:12px;color:var(--mut)}
+.case{display:flex;gap:10px;flex-wrap:wrap}.case img{width:110px;height:110px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}.case .body{flex:1;min-width:230px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;margin:6px 0}.chips label{display:flex;gap:4px;align-items:center;min-height:32px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top;word-break:break-word}
+.v{font-weight:600;white-space:nowrap}.v-correct{color:var(--ok)}.v-wrong,.v-unsupported{color:var(--ng)}.v-miss{color:var(--wa)}.v-unk,.v-na{color:var(--na)}
+.log{font:12px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;background:var(--bg);border-radius:8px;padding:8px;max-height:260px;overflow:auto}
+textarea{width:100%;min-height:150px;font:12px ui-monospace,monospace;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px}
+#dlg{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}#dlg.on{display:flex}#dlg .box{background:var(--card);border-radius:12px;padding:16px;max-width:420px}
+</style>
+
+<h1>이미지 인식 검증 도구</h1>
+<p class="sub">실제 제품 사진을 올리고 <b>정답을 직접 적어 두면</b>, AI가 읽은 값을 항목별로 채점합니다. 사진은 이 기기에만 저장되며(IndexedDB <code>choco_recog</code>), AI 호출 버튼을 누른 사진만 AI에 전달됩니다. 기존 CHOCO-LAB-AI 앱·데이터·저장 기록과 <b>완전히 분리된 독립 시험 환경</b>입니다(기존 앱의 저장 키는 읽지도 쓰지도 않습니다). 이 도구의 결과는 <b>"실제 제품 사진"으로 표시한 사진만</b> 검증 성과로 집계합니다.</p>
+
+<div class="card"><h2>1. 사진 추가</h2>
+<label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="realchk"> 지금 선택하는 사진은 <b>실제 제품 사진</b>입니다(체크하지 않으면 "시험용"으로 표시되어 통계·보고서 수치에서 제외됩니다)</label>
+<label class="btn">제품 사진 선택(여러 장)<input type="file" id="f_img" accept="image/*" multiple></label>
+<div class="note">권장 구성: 제품 5~10종 × (포장 앞면, 뒷면 영양표, 바코드 클로즈업, 낱개 제품) + 어둡거나 비스듬하거나 일부 가려진 사진 몇 장. 정답이 없는 사진(없는 브랜드 등)도 1~2장 넣으면 "아는 척" 여부를 볼 수 있습니다.</div></div>
+
+<div class="card"><h2>2. 설정</h2>
+<div class="grid"><div><label>확신 기준(이 값 미만은 앱이 "미확인" 처리)</label><input type="number" id="thr" min="0" max="1" step="0.05" value="0.7"></div>
+<div><label>모델 등급</label><select id="tier"><option value="default">default</option><option value="complex">complex(더 정밀, 더 느릴 수 있음)</option></select></div></div>
+<div class="note">AI 호출 1회 = 사진 1장 = Claude 사용량 1회입니다. 외부 유료 API는 사용하지 않습니다. 첫 호출에는 동의 창이 뜰 수 있고, 한도 오류가 나면 일괄 실행은 자동으로 멈춥니다.</div>
+<button id="b_all" class="pri">아직 실행 안 한 사진 전체 실행</button><span class="note" id="allinfo"></span></div>
+
+<div id="cases"></div>
+
+<div class="card"><h2>3. 영양 DB 연결 시험(선택)</h2>
+<label class="btn">공공 DB CSV 선택<input type="file" id="f_csv" accept=".csv,.txt,text/csv"></label>
+<div class="note">내려받은 식품 영양성분 CSV를 올리면, AI가 읽은 브랜드·제품명으로 후보 3개를 찾고 정답 제품이 그 안에 있는지 확인합니다. 파일은 기기 안에서만 읽습니다.</div>
+<div class="log" id="dbinfo" hidden></div></div>
+
+<div class="card"><h2>4. 보고서</h2>
+<button id="b_rep" class="pri">보고서 만들기</button><button id="b_copy">복사</button><button id="b_json">JSON 내보내기</button><button id="b_csv">CSV 내보내기</button><div class="note" id="exinfo">내보내기에는 사진 원본이 들어가지 않으며, 시험용 사진도 구분 표시되어 담깁니다.</div><button id="b_clear">모든 시험 기록 삭제</button>
+<textarea id="rep" readonly placeholder="여기에 요약과 사례별 결과가 정리됩니다. 복사해서 채팅에 붙여 주세요."></textarea></div>
+
+<div id="dlg"><div class="box"><p id="dmsg"></p><button id="dok" class="pri">실행</button><button id="dno">취소</button></div></div>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const FIELDS=[['category','제품 종류'],['brand','브랜드'],['product','제품명'],['barcode','바코드'],['label_kcal','표시 열량'],['label_carb_g','표시 탄수화물'],['label_sugar_g','표시 당류'],['label_protein_g','표시 단백질'],['label_fat_g','표시 지방'],['label_sodium_mg','표시 나트륨']];
+const CATS={choco_ball:'초코볼',choco_bar:'초콜릿 바',choco_other:'기타 초콜릿류',snack_other:'기타 과자',none:'제품 없음'};
+const TAGS=['포장 앞면','포장 뒷면·영양표','바코드 클로즈업','낱개 제품','여러 개','어둡거나 비스듬함','일부 가려짐','기타'];
+const VIS={brand:'brand',product:'product',barcode:'barcode',label_kcal:'label',label_carb_g:'label',label_sugar_g:'label',label_protein_g:'label',label_fat_g:'label',label_sodium_mg:'label'};
+let cases=[],dbRecs=null;
+const h=(t,a={},...c)=>{const e=document.createElement(t);for(const k in a){if(k==='on')Object.assign(e,a[k]);else if(k in e&&k!=='list')e[k]=a[k];else e.setAttribute(k,a[k])}c.flat().forEach(x=>e.append(x&&x.nodeType?x:document.createTextNode(x==null?'':x)));return e};
+function ask(msg){return new Promise(r=>{$('dmsg').textContent=msg;$('dlg').classList.add('on');$('dok').onclick=()=>{$('dlg').classList.remove('on');r(true)};$('dno').onclick=()=>{$('dlg').classList.remove('on');r(false)}})}
+
+/* ---------- 저장(IndexedDB) ---------- */
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('choco_recog',1);r.onupgradeneeded=()=>r.result.createObjectStore('cases',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function put(c){try{const db=await idb();await new Promise((res,rej)=>{const t=db.transaction('cases','readwrite');t.objectStore('cases').put(c);t.oncomplete=res;t.onerror=()=>rej(t.error)});db.close()}catch(e){toast('저장 실패: '+e.message)}}
+async function loadAll(){try{const db=await idb();const a=await new Promise(r=>{const q=db.transaction('cases').objectStore('cases').getAll();q.onsuccess=()=>r(q.result)});db.close();return a.sort((x,y)=>x.at<y.at?-1:1)}catch(e){return[]}}
+function toast(m){$('allinfo').textContent=m}
+
+/* ---------- 이미지 처리 ---------- */
+async function shrink(blob,max,q){let src;try{src=await createImageBitmap(blob,{imageOrientation:'from-image'})}catch(e){src=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('이미지를 열 수 없습니다'));i.src=URL.createObjectURL(blob)})}
+ const s=Math.min(1,max/Math.max(src.width,src.height)),c=document.createElement('canvas');c.width=Math.round(src.width*s);c.height=Math.round(src.height*s);c.getContext('2d').drawImage(src,0,0,c.width,c.height);
+ const b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));if(!b)throw new Error('변환 실패');return b}
+$('f_img').onchange=async e=>{for(const f of e.target.files){try{const full=await shrink(f,1600,.85),thumb=await shrink(f,220,.7);
+ const c={id:Date.now()+'-'+Math.random().toString(36).slice(2,7),name:f.name,real:$('realchk').checked,full,thumb,tag:'포장 앞면',truth:{category:'',brand:'',product:'',barcode:'',label_kcal:'',label_carb_g:'',label_sugar_g:'',label_protein_g:'',label_fat_g:'',label_sodium_mg:'',label_basis:''},vis:{brand:false,product:false,barcode:false,label:false},res:null,err:null,ms:null,tier:null,at:new Date().toISOString()};
+ cases.push(c);await put(c)}catch(err){toast(f.name+': '+err.message)}}e.target.value='';draw()};
+
+/* ---------- 채점 ---------- */
+const norm=s=>String(s==null?'':s).toLowerCase().replace(/[\s\-_.,()·'"\[\]]/g,'');
+function gtin(d){if(!/^\d+$/.test(d)||![8,12,13,14].includes(d.length))return false;const a=d.split('').map(Number),k=a.pop();let s=0;a.reverse().forEach((n,i)=>s+=n*(i%2?1:3));return (10-s%10)%10===k}
+function same(f,v,t){if(f==='category')return v===t;if(f==='barcode')return String(v).replace(/\D/g,'')===String(t).replace(/\D/g,'');
+ if(f.startsWith('label_'))return Math.abs(Number(v)-Number(t))<0.05;const a=norm(v),b=norm(t);return !!a&&!!b&&(a===b||a.includes(b)||b.includes(a))}
+function getF(res,f){const x=res&&res[f];if(x==null)return{v:null,c:null};if(typeof x==='object'&&!Array.isArray(x))return{v:x.value==null||x.value===''?null:x.value,c:typeof x.confidence==='number'?x.confidence:null};return{v:x===''?null:x,c:null}}
+function verdict(c,f,policy){const t=c.truth[f],vf=VIS[f],vis=f==='category'?true:c.vis[vf];if(!c.res)return'na';
+ let {v,c:cf}=getF(c.res,f);const thr=+$('thr').value;if(policy&&v!=null){if((cf==null?0.5:cf)<thr)v=null;if(f==='barcode'&&!gtin(String(v).replace(/\D/g,'')))v=null}
+ const hasT=t!==''&&t!=null;
+ if(v==null)return(vis&&hasT)?'miss':'unk';
+ if(f==='category')return hasT?(same(f,v,t)?'correct':'wrong'):'na';
+ if(!vis)return'unsupported';if(!hasT)return'na';return same(f,v,t)?'correct':'wrong'}
+const VL={correct:'정답',wrong:'오답',miss:'놓침(미확인)',unk:'미확인(정상)',unsupported:'근거 없는 답',na:'채점 제외'};
+
+/* ---------- AI 호출 ---------- */
+const PROMPT=`사진 속 제품을 보고 JSON 객체 하나로만 답하세요.
+규칙: 사진에서 직접 보이거나 글자로 읽히는 것만 쓰세요. 확실하지 않으면 value를 null로 두세요. 추측하거나 기억·일반 상식으로 채우지 마세요. 가려지거나 흐려서 일부만 읽히면 읽은 부분만 쓰되 confidence를 낮추세요.
+각 항목은 {"value":값 또는 null,"confidence":0~1} 형태입니다.
+항목: category(choco_ball, choco_bar, choco_other, snack_other, none 중 하나), count(낱개 수, 정확히 셀 수 없으면 null), brand(포장에 인쇄된 브랜드), product(포장에 인쇄된 제품명), weight_text(포장에 인쇄된 중량·용량 글자), barcode(바코드 아래 숫자만, 읽힌 그대로), package_text(포장에서 읽은 주요 글자 문자열 배열, 최대 8개, value에 배열), label_kcal, label_carb_g, label_sugar_g, label_protein_g, label_fat_g, label_sodium_mg(영양성분표가 사진에서 읽힐 때만 인쇄된 숫자, 아니면 null), label_basis(표시 기준량 글자).
+영양성분은 표에 인쇄된 숫자를 읽는 경우만 허용하며, 제품 종류로부터 짐작한 숫자는 절대 쓰지 마세요.`;
+const ALLOW=['category','count','brand','product','weight_text','barcode','package_text','label_kcal','label_carb_g','label_sugar_g','label_protein_g','label_fat_g','label_sodium_mg','label_basis'];
+async function runOne(c){const s=await claude.use('sample').catch(()=>null);if(!s)throw{code:'unavailable',message:'sample 기능을 쓸 수 없습니다'};const l=await s.limits().catch(()=>({}));if(!l.images)throw{code:'no_images',message:'이 환경은 이미지 입력을 허용하지 않습니다'};
+ const tier=$('tier').value,t0=performance.now();c.err=null;
+ try{const v=await s.json(PROMPT,{images:[c.full],modelTier:tier,cache:false});c.ms=Math.round(performance.now()-t0);c.tier=tier;
+  c.extra=Object.keys(v||{}).filter(k=>!ALLOW.includes(k));c.res=Object.fromEntries(ALLOW.filter(k=>v&&k in v).map(k=>[k,v[k]]));if(!Object.keys(c.res).length)c.res={},c.err='응답에 허용된 항목이 없습니다'}
+ catch(e){c.ms=Math.round(performance.now()-t0);c.tier=tier;c.err=`${e&&e.code||'error'}: ${e&&e.message||e}`;c.res=null;await put(c);throw e}
+ await put(c)}
+async function runSafe(c){try{await runOne(c);return true}catch(e){toast(`실패(${e&&e.code}): ${e&&e.message}`);draw();return e&&e.code}}
+$('b_all').onclick=async()=>{const todo=cases.filter(c=>!c.res&&!c.err);if(!todo.length){toast('실행할 사진이 없습니다');return}
+ if(!await ask(`사진 ${todo.length}장을 순서대로 AI에 보냅니다. Claude 사용량 ${todo.length}회가 사용됩니다. 한도 오류가 나면 멈춥니다.`))return;
+ $('b_all').disabled=true;let n=0;for(const c of todo){toast(`실행 중 ${++n}/${todo.length}`);const r=await runSafe(c);draw();if(r!==true&&['rate_limited','not_granted','no_images','unavailable'].includes(r))break}
+ $('b_all').disabled=false;toast('일괄 실행 종료');draw()};
+
+/* ---------- 화면 ---------- */
+function sel(opts,val,fn){const s=h('select',{on:{onchange:e=>fn(e.target.value)}});opts.forEach(([k,l])=>{const o=h('option',{value:k},l);if(k===val)o.selected=true;s.append(o)});return s}
+function draw(){const root=$('cases');root.textContent='';
+ cases.forEach((c,i)=>{const img=h('img',{alt:c.name});img.src=URL.createObjectURL(c.thumb);
+  const tf=(f,l,inp='text')=>{const i2=h('input',{type:inp==='n'?'text':'text',value:c.truth[f],inputMode:inp==='n'?'decimal':'text',placeholder:'정답(모르면 비움)',on:{onchange:e=>{c.truth[f]=e.target.value.trim();put(c);draw()}}});return h('div',{},h('label',{},l),i2)};
+  const catS=sel([['','(미입력)'],...Object.entries(CATS)],c.truth.category,v=>{c.truth.category=v;put(c);draw()});
+  const real=h('label',{},h('input',{type:'checkbox',checked:!!c.real,on:{onchange:e=>{c.real=e.target.checked;put(c);draw()}}}),'실제 제품 사진');
+  const vis=h('div',{class:'chips'},real,...[['brand','브랜드 글자 보임'],['product','제품명 글자 보임'],['barcode','바코드 숫자 보임'],['label','영양표 숫자 보임']].map(([k,l])=>h('label',{},h('input',{type:'checkbox',checked:c.vis[k],on:{onchange:e=>{c.vis[k]=e.target.checked;put(c);draw()}}}),l)));
+  const run=h('button',{class:'pri',on:{onclick:async()=>{const ok=await ask(`"${c.name}" 1장을 AI에 보냅니다(사용량 1회).`);if(!ok)return;await runSafe(c);draw()}}},c.res?'다시 실행':'AI 실행');
+  const del=h('button',{on:{onclick:async()=>{if(!await ask(`"${c.name}" 시험 기록을 삭제할까요?`))return;try{const db=await idb();await new Promise(r=>{const t=db.transaction('cases','readwrite');t.objectStore('cases').delete(c.id);t.oncomplete=r});db.close()}catch(e){}cases=cases.filter(x=>x!==c);draw()}}},'삭제');
+  const tag=sel(TAGS.map(t=>[t,t]),c.tag,v=>{c.tag=v;put(c)});
+  let out=h('div',{class:'note'},c.err?`오류: ${c.err}`:'아직 실행하지 않았습니다.');
+  if(c.res){const rows=FIELDS.map(([f,l])=>{const raw=verdict(c,f,false),pol=verdict(c,f,true),g=getF(c.res,f);const shown=g.v==null?'(미확인)':String(g.v);
+    return h('tr',{},h('td',{},l),h('td',{},shown+(g.c!=null?` (${g.c})`:'')),h('td',{class:'v v-'+raw},VL[raw]),h('td',{class:'v v-'+pol},VL[pol]))});
+   const pt=getF(c.res,'package_text').v,wt=getF(c.res,'weight_text').v,cnt=getF(c.res,'count').v;
+   out=h('div',{},h('table',{},h('tr',{},h('th',{},'항목'),h('th',{},'AI가 읽은 값(확신)'),h('th',{},'원본 채점'),h('th',{},'앱 정책 적용')),rows),
+    h('div',{class:'note'},`참고(채점 제외) · 개수: ${cnt==null?'미확인':cnt} · 중량 글자: ${wt==null?'미확인':wt} · 포장 글자: ${Array.isArray(pt)?pt.join(' / '):(pt==null?'미확인':pt)}`),
+    h('div',{class:'note'},`응답 ${c.ms}ms · 등급 ${c.tier}${c.extra&&c.extra.length?' · 폐기한 허용 밖 항목: '+c.extra.join(', '):''}${gtinNote(c)}`),dbRow(c))}
+  root.append(h('div',{class:'card'},h('div',{class:'case'},img,h('div',{class:'body'},h('b',{},`${i+1}. ${c.name} `),h('span',{class:'v '+(c.real?'v-correct':'v-miss')},c.real?'[실제 사진]':'[시험용 · 통계 제외]'),h('div',{},tag),
+   h('div',{class:'grid'},h('div',{},h('label',{},'제품 종류 정답'),catS),tf('brand','브랜드'),tf('product','제품명'),tf('barcode','바코드 숫자','n'),tf('label_kcal','실제 표시 열량 kcal','n'),tf('label_carb_g','탄수화물 g','n'),tf('label_sugar_g','당류 g','n'),tf('label_protein_g','단백질 g','n'),tf('label_fat_g','지방 g','n'),tf('label_sodium_mg','나트륨 mg','n'),tf('label_basis','표시 기준량 글자(예: 100g당)')),vis,run,del)),out))})}
+function gtinNote(c){const b=getF(c.res,'barcode').v;if(b==null)return'';const d=String(b).replace(/\D/g,'');return ` · 바코드 체크디지트 ${gtin(d)?'유효':'무효(앱이 거절)'}`}
+
+/* ---------- DB 연결 ---------- */
+const ALIAS={carb:['탄수화물(g)','탄수화물'],fat:['지방(g)','지방'],name:['식품명','제품명','식품이름'],maker:['제조사명','업체명','제조업체','수입업체명'],kcal:['에너지(kcal)','에너지','열량'],protein:['단백질(g)','단백질'],carb:['탄수화물(g)','탄수화물'],sugar:['당류(g)','당류'],sodium:['나트륨(mg)','나트륨']};
+function rowsOf(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'){r.push(f.replace(/\r$/,''));rows.push(r);r=[];f=''}else f+=c}if(f||r.length){r.push(f);rows.push(r)}return rows}
+const bg=s=>{const n=norm(s),o=new Set();for(let i=0;i<n.length-1;i++)o.add(n.slice(i,i+2));return o};
+const sim=(a,b)=>{if(!a.size||!b.size)return 0;let k=0;a.forEach(x=>{if(b.has(x))k++});return k/(a.size+b.size-k)};
+function matchDb(q){const qb=bg(q);return dbRecs.map(r=>({r,s:sim(qb,r.bg)})).sort((x,y)=>y.s-x.s).slice(0,3)}
+$('f_csv').onchange=async e=>{const f=e.target.files[0];if(!f)return;const buf=await f.arrayBuffer(),u8=new Uint8Array(buf);let enc='utf-8';if(!(u8[0]===0xEF&&u8[1]===0xBB))try{new TextDecoder('utf-8',{fatal:true}).decode(u8.slice(0,200000))}catch(_){enc='euc-kr'}
+ const rows=rowsOf(new TextDecoder(enc).decode(buf)),hd=rows[0]||[],m={};hd.forEach((x,i)=>{const n=x.replace(/\s/g,'');for(const k in ALIAS)if(ALIAS[k].some(a=>a.replace(/\s/g,'')===n)&&!(k in m))m[k]=i});
+ $('dbinfo').hidden=false;if(!('name'in m)){$('dbinfo').textContent=`제품명 열을 찾지 못했습니다. 열 이름: ${hd.slice(0,15).join(', ')}`;return}
+ const t0=performance.now();dbRecs=rows.slice(1).filter(r=>r.length>1).map(r=>{const o={name:r[m.name]||'',maker:m.maker!=null?r[m.maker]:'',n:{}};['kcal','carb','sugar','protein','fat','sodium'].forEach(k=>{const v=m[k]!=null?String(r[m[k]]).trim():'';o.n[k]=v===''||v==='-'||isNaN(Number(v.replace(/,/g,'')))?null:Number(v.replace(/,/g,''))});o.bg=bg(o.maker+o.name);return o});
+ $('dbinfo').textContent=`${f.name} · 인코딩 ${enc} · ${dbRecs.length}건 · 인식된 열: ${Object.keys(m).join(', ')} · 준비 ${Math.round(performance.now()-t0)}ms`;draw()};
+function dbRow(c){if(!dbRecs)return h('span');const q=[getF(c.res,'brand').v,getF(c.res,'product').v].filter(Boolean).join(' ');if(!q)return h('div',{class:'note'},'DB 연결: 읽은 브랜드·제품명이 없어 후보를 찾지 않았습니다(수동 선택 필요).');
+ const top=matchDb(q),tn=c.truth.product||c.truth.brand;const hit=tn?top.find(x=>same('product',x.r.name,tn)||same('product',x.r.maker+x.r.name,tn)):null;
+ const cmp=hit?['kcal:label_kcal:열량','carb:label_carb_g:탄수화물','sugar:label_sugar_g:당류','protein:label_protein_g:단백질','fat:label_fat_g:지방','sodium:label_sodium_mg:나트륨'].map(x=>{const[k,tf2,l]=x.split(':');const dv=hit.r.n[k],uv=c.truth[tf2];if(uv===''||uv==null)return null;return `${l} DB ${dv==null?'미확인':dv} / 입력 ${uv}${dv==null?'':(Math.abs(dv-Number(uv))<0.05?' 일치':' 불일치')}`}).filter(Boolean).join(' · '):'';
+ return h('div',{class:'note'},'DB 후보 상위 3(자동 확정 안 함): '+top.map(x=>`${x.r.maker} ${x.r.name} [유사도 ${x.s.toFixed(2)}]`).join(' | ')+(tn?` · 정답이 상위3에 ${top.some(x=>same('product',x.r.name,c.truth.product||c.truth.brand)||same('product',x.r.maker+x.r.name,tn))?'있음':'없음'}`:'')+(cmp?` · 영양 비교(표시 기준량이 같은지 먼저 확인): ${cmp}`:''))}
+
+/* ---------- 보고서 ---------- */
+function stats(policy){const o={};FIELDS.forEach(([f])=>o[f]={correct:0,wrong:0,miss:0,unk:0,unsupported:0,na:0,confWrong:0});
+ cases.filter(c=>c.res&&c.real).forEach(c=>FIELDS.forEach(([f])=>{const v=verdict(c,f,policy);o[f][v]++;if(v==='wrong'&&(getF(c.res,f).c||0)>=+$('thr').value)o[f].confWrong++}));return o}
+const pct=(a,b)=>b?Math.round(a/b*100)+'%':'—';
+function report(){const done=cases.filter(c=>c.res&&c.real),fail=cases.filter(c=>c.err&&c.real),test=cases.filter(c=>!c.real),ms=done.map(c=>c.ms).filter(x=>x!=null).sort((a,b)=>a-b);const q=p=>ms.length?ms[Math.min(ms.length-1,Math.floor(p*ms.length))]:null;
+ const L=[`# 이미지 인식 검증 결과`,`생성: ${new Date().toISOString()} · 기기: ${navigator.userAgent.slice(0,90)}`,`실제 사진 ${cases.filter(c=>c.real).length}장 / 실행 성공 ${done.length} / 오류 ${fail.length} · 시험용(통계 제외) ${test.length}장 · 확신 기준 ${$('thr').value} · 모델 등급 ${[...new Set(done.map(c=>c.tier))].join(',')||'-'}`,
+ `응답 시간(ms): 중앙값 ${q(.5)??'—'} · 90% ${q(.9)??'—'} · 최대 ${ms.length?ms[ms.length-1]:'—'}`,''];
+ for(const [lab,pol] of [['원본(앱 정책 적용 전)',false],['앱 정책 적용 후(확신 기준 미만·무효 바코드는 미확인)',true]]){const s=stats(pol);L.push(`## ${lab}`,'항목 | 정답 | 오답(확신 오답) | 놓침 | 근거 없는 답 | 정확도(답한 것 중) | 식별률(보이는 것 중)');
+  FIELDS.forEach(([f,l])=>{const x=s[f];L.push(`${l} | ${x.correct} | ${x.wrong}(${x.confWrong}) | ${x.miss} | ${x.unsupported} | ${pct(x.correct,x.correct+x.wrong)} | ${pct(x.correct+x.wrong,x.correct+x.wrong+x.miss)}`)});L.push('')}
+ if(!done.length)L.push('※ 실제 사진 검증 결과가 아직 없습니다. 아래 수치는 모두 0 또는 —입니다.','');
+ L.push('## 사례별');cases.forEach((c,i)=>{L.push(`[${i+1}] ${c.name} · ${c.real?'실제 사진':'시험용(통계 제외)'} · ${c.tag} · ${c.res?c.ms+'ms':'미실행'}${c.err?' · 오류 '+c.err:''}`);
+  if(c.res)FIELDS.forEach(([f,l])=>{const raw=verdict(c,f,false),pol=verdict(c,f,true);if(raw==='na'&&pol==='na')return;const g=getF(c.res,f);L.push(`   ${l}: AI=${g.v==null?'미확인':g.v}(${g.c??'-'}) 정답=${c.truth[f]||'-'} → ${VL[raw]}${raw!==pol?' / 정책 후 '+VL[pol]:''}`)})});
+ L.push('','## 실패 사례(오답·근거 없는 답·오류)');let n=0;cases.forEach((c,i)=>{if(!c.real)return;if(c.err){L.push(`- [${i+1}] 호출 오류: ${c.err}`);n++}if(c.res)FIELDS.forEach(([f,l])=>{const v=verdict(c,f,false);if(v==='wrong'||v==='unsupported'){const g=getF(c.res,f);L.push(`- [${i+1}] ${c.tag} · ${l}: ${VL[v]} (AI=${g.v}, 확신 ${g.c??'-'}, 정답=${c.truth[f]||'없음'})`);n++}})});if(!n)L.push('- 없음');
+ return L.join('\n')}
+$('b_rep').onclick=()=>{$('rep').value=report()};
+function exportObj(){const real=cases.filter(c=>c.real);return{tool:'choco-recog-lab',version:'1.1',exportedAt:new Date().toISOString(),note:'real=true 사례만 검증 성과로 집계. 사진 원본은 포함하지 않음.',settings:{confidence_threshold:+$('thr').value,tiers:[...new Set(cases.filter(c=>c.tier).map(c=>c.tier))]},
+ counts:{real:real.length,real_done:real.filter(c=>c.res).length,test_only:cases.length-real.length},
+ summary:{raw:stats(false),policy_applied:stats(true)},
+ cases:cases.map(c=>({id:c.id,file:c.name,real:!!c.real,tag:c.tag,truth:c.truth,visible:c.vis,ai:c.res,discarded_keys:c.extra||[],ms:c.ms,tier:c.tier,error:c.err,at:c.at,
+  verdict:Object.fromEntries(FIELDS.map(([f])=>[f,{raw:verdict(c,f,false),policy:verdict(c,f,true)}])),
+  db_top3:(dbRecs&&c.res)?(()=>{const q=[getF(c.res,'brand').v,getF(c.res,'product').v].filter(Boolean).join(' ');return q?matchDb(q).map(x=>({maker:x.r.maker,name:x.r.name,sim:+x.s.toFixed(3)})):[]})():null}))}}
+const q2=v=>{v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+function exportCsv(){const H=['file','real','tag','field','truth','visible','ai_value','ai_confidence','raw_verdict','policy_verdict','ms','tier','error'],R=[H.join(',')];
+ cases.forEach(c=>FIELDS.forEach(([f])=>{const g=c.res?getF(c.res,f):{v:null,c:null},vf=VIS[f];R.push([c.name,c.real?1:0,c.tag,f,c.truth[f]||'',f==='category'?'':(c.vis[vf]?1:0),g.v==null?'':g.v,g.c==null?'':g.c,verdict(c,f,false),verdict(c,f,true),c.ms==null?'':c.ms,c.tier||'',c.err||''].map(q2).join(','))}));return '\ufeff'+R.join('\n')}
+async function saveFile(name,text,mime){$('rep').value=text;try{const d=await claude.use('downloads');if(!d){$('exinfo').textContent=('다운로드를 쓸 수 없어 아래 칸에 내용을 표시했습니다. 복사해서 파일로 저장하세요.');return}await d.save({filename:name,data:new Blob([text],{type:mime})});$('exinfo').textContent=(name+' 저장 요청 완료(확인 창에서 허용해야 저장됩니다). 내용은 아래 칸에도 있습니다.')}catch(e){$('exinfo').textContent=('저장되지 않았습니다('+(e&&e.code||e&&e.message)+'). 아래 칸의 내용을 복사해 쓰세요.')}}
+$('b_json').onclick=()=>saveFile('choco-recog-lab-results.json',JSON.stringify(exportObj(),null,1),'application/json');
+$('b_csv').onclick=()=>saveFile('choco-recog-lab-results.csv',exportCsv(),'text/csv');
+$('b_copy').onclick=async()=>{$('b_rep').click();try{await navigator.clipboard.writeText($('rep').value);$('b_copy').textContent='복사됨'}catch(e){$('rep').select();$('b_copy').textContent='직접 복사해 주세요'}};
+$('b_clear').onclick=async()=>{if(!await ask('이 페이지에 저장된 사진과 시험 기록을 모두 삭제합니다. 기존 CHOCO-LAB-AI 데이터는 영향 없습니다.'))return;try{const db=await idb();await new Promise(r=>{const t=db.transaction('cases','readwrite');t.objectStore('cases').clear();t.oncomplete=r});db.close()}catch(e){}cases=[];draw();$('rep').value=''};
+$('thr').onchange=draw;
+window.__lab={draw,exportObj,exportCsv,get cases(){return cases},verdict,gtin,stats,report,same};
+loadAll().then(a=>{cases=a;draw();if(a.length)toast(`이전 시험 ${a.length}건을 불러왔습니다`)});
+</script>
+</body>
+</html>

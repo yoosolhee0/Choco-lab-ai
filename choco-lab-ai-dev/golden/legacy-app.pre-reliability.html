@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>CHOCO LAB AI</title>
+<meta name="claude:search" content="저당·고단백 초콜릿 크런치볼 시제품을 관리하는 식품 R&D 웹 앱입니다. 원재료 영양성분 등록, 배합량 입력 시 총 영양성분과 100g당 환산 자동 계산, 소비자 관능평가 입력과 평균 그래프, 1차·2차 시제품 비교를 제공합니다. 데이터는 브라우저에 저장되며 연구실 대시보드 스타일입니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef1f4;--card:#fff;--ink:#18222c;--mute:#667585;--line:#d9e0e6;--pri:#4b2e2b;--pri-ink:#fff;--est:#b45309;--estbg:#fdf0dc;--mea:#0f766e;--meabg:#dff3f0;--bad:#b42318;--bar1:#4b2e2b;--bar2:#0f9488;--field:#f6f8fa;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#11171d;--card:#1a232c;--ink:#e8edf1;--mute:#93a2b0;--line:#2c3945;--pri:#c99a8a;--pri-ink:#1a1210;--est:#f0a95a;--estbg:#3a2a14;--mea:#4fd1c5;--meabg:#12332f;--bad:#ff8a80;--bar1:#c99a8a;--bar2:#4fd1c5;--field:#121a21}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#11171d;--card:#1a232c;--ink:#e8edf1;--mute:#93a2b0;--line:#2c3945;--pri:#c99a8a;--pri-ink:#1a1210;--est:#f0a95a;--estbg:#3a2a14;--mea:#4fd1c5;--meabg:#12332f;--bad:#ff8a80;--bar1:#c99a8a;--bar2:#4fd1c5;--field:#121a21}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;padding-bottom:76px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;padding:10px 14px}
+.logo{font-weight:800;font-size:17px;color:var(--pri);white-space:nowrap}
+.logo span{font-weight:500;color:var(--mute);font-size:12px;margin-left:6px}
+header select{margin-left:auto;max-width:210px}
+main{max-width:980px;margin:0 auto;padding:14px}
+h2{font-size:19px;margin:6px 0 12px}h3{font-size:15px;margin:0 0 10px}
+select,input,textarea{font:inherit;color:inherit;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;min-height:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stats b{display:block;font-size:22px}.stats small,.mut{color:var(--mute);font-size:13px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer;min-height:40px}
+.btn.pri{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}.btn.dng{color:var(--bad)}.btn.sm{min-height:32px;padding:4px 10px;font-size:13px}
+.between{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:20}
+nav button{flex:1;border:0;background:none;color:var(--mute);padding:12px 2px;font:inherit;font-size:12.5px;cursor:pointer}
+nav button.on{color:var(--pri);font-weight:700;box-shadow:inset 0 2px 0 var(--pri)}
+.tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:99px;font-weight:600}
+.tag.e{background:var(--estbg);color:var(--est)}.tag.m{background:var(--meabg);color:var(--mea)}.tag.n{background:var(--field);color:var(--mute)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--mute);font-weight:600;font-size:12.5px}
+td input{width:88px;padding:4px 6px;min-height:32px;text-align:right}
+.br{display:grid;grid-template-columns:78px 1fr 40px;gap:8px;align-items:center;margin:9px 0}
+.bar{height:11px;background:var(--field);border-radius:6px;overflow:hidden;margin:2px 0}.bar i{display:block;height:100%;background:var(--bar1)}.bar i.b2{background:var(--bar2)}
+.pos{color:var(--mea)}.neg{color:var(--bad)}
+.rr{display:grid;grid-template-columns:1fr 96px 36px;gap:8px;margin-bottom:8px}
+.empty{color:var(--mute);text-align:center;padding:18px 8px}
+#modal{position:fixed;inset:0;background:rgba(10,15,20,.5);display:none;align-items:flex-end;justify-content:center;z-index:50}#modal.on{display:flex}
+.sheet{background:var(--card);width:100%;max-width:560px;max-height:90vh;overflow:auto;border-radius:14px 14px 0 0;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.fg{display:grid;gap:10px;grid-template-columns:1fr 1fr}.fg label{font-size:13px;color:var(--mute);display:grid;gap:4px}.fg .full{grid-column:1/-1}
+.ing{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+@media(min-width:700px){#modal{align-items:center}.sheet{border-radius:14px}}
+.sec{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.box{background:var(--field);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:10px 0}.box.w{background:var(--estbg);border-color:var(--est)}.box.a{border-color:var(--bar2)}ul,ol{margin:4px 0;padding-left:20px}.pos,.neg{color:inherit}nav button{font-size:12px;padding:12px 1px}.btn:disabled{opacity:.5;cursor:not-allowed}.btn{white-space:nowrap;flex-shrink:0}.tw td:first-child{white-space:normal;overflow-wrap:anywhere;min-width:56px}#res td input{width:66px}#res th,#res td{padding:7px 3px}#res th{white-space:normal;line-height:1.3}#ires th,#ires td{padding:6px 3px;font-size:12.5px}#ires td:first-child{white-space:normal;min-width:64px}.stk{display:flex;height:16px;border-radius:6px;overflow:hidden;background:var(--field);margin-top:4px}.stk i{display:block;min-width:0}.lg{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:12.5px;margin:6px 0}.lg em{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;font-style:normal}
+</style>
+</head>
+<body>
+<header><div class="logo">CHOCO LAB AI<span>R&amp;D 관리</span></div><select id="psel" aria-label="작업 중인 시제품"></select></header>
+<main id="main"></main>
+<nav id="nav"></nav>
+<div id="modal"></div>
+<script>
+const KEY='chocolab_v1';
+const NUT=[['kcal','열량','kcal'],['carb','탄수화물','g'],['sugar','당류','g'],['polyol','당알코올','g'],['protein','단백질','g'],['fat','지방','g'],['satfat','포화지방','g'],['sodium','나트륨','mg'],['fiber','식이섬유','g']];
+const SENS=[['sweet','단맛'],['dry','텁텁함'],['crisp','바삭함'],['sticky','꾸덕함'],['intent','구매 의향']];
+const TABS=[['dash','대시보드'],['recipe','배합·영양'],['ings','원재료'],['sens','관능평가'],['cmp','비교'],['ai','AI 분석']];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const f=(v,d=1)=>v==null||isNaN(v)?'—':(+v).toFixed(d).replace(/(\.\d*?)0+$/,'$1').replace(/\.$/,'');
+const num=v=>(v===''||v==null||isNaN(+v))?null:+v;
+const dif=(a,b,d=2)=>(a==null||b==null)?'—':(b-a>0?'+':'')+f(b-a,d);
+const dcls=(a,b)=>(a==null||b==null||a===b)?'':(b>a?'pos':'neg');
+let ui={tab:'dash',pid:null,a:null,b:null};
+let S=load();
+function seed(){return{ings:[],analyses:[],targets:{},protos:[{id:'p1',name:'1차 시제품',round:1,date:'',units:13,fw:null,memo:'저당·고단백 초콜릿 크런치볼',recipe:[],measured:{},evals:[{id:'e1',label:'1차 패널 평가 (집계 입력)',n:10,s:{sweet:5,dry:3,crisp:4,sticky:0,intent:4}}]}]}}
+function load(){try{localStorage.setItem('__t','1');localStorage.removeItem('__t')}catch(e){ui.nosave=true}try{const r=localStorage.getItem(KEY);if(r){const d=JSON.parse(r);if(d&&d.ings&&d.protos&&d.protos.length){d.analyses=d.analyses||[];d.targets=d.targets||{};d.sensCfg=d.sensCfg||{};d.protos.forEach(p=>(p.evals||[]).forEach(e=>{if(!e.type)e.type='avg'}));d.protos.forEach(p=>{if(p.units==null)p.units=p.round===1?13:p.round===2?50:null;if(p.fw===undefined)p.fw=null});(d.cmpRuns=d.cmpRuns||[]).forEach(a=>{if(!a.ai&&!a.err)a.err='분석이 중단되었습니다. 다시 실행해 주세요.'});d.analyses.forEach(a=>{if(!a.ai&&!a.err)a.err='분석이 중단되었습니다. 다시 실행해 주세요. (계산 결과는 저장되어 있습니다)'});return d}}}catch(e){ui.nosave=true}return seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!ui.nosave){ui.nosave=true;render()}}}
+const cur=()=>S.protos.find(p=>p.id===ui.pid)||S.protos[0];
+function calc(p){const t={};let w=0,est=false;NUT.forEach(([k])=>t[k]={v:0,m:false});
+ p.recipe.forEach(r=>{const g=Math.max(0,+r.g||0),i=S.ings.find(x=>x.id===r.id);if(!i||!g)return;w+=g;if(i.basis!=='measured')est=true;NUT.forEach(([k])=>{if(i[k]==null)t[k].m=true;else t[k].v+=i[k]*g/100})});
+ return{t,w,est}}
+const per=(c,k)=>c.w&&!c.t[k].m?c.t[k].v/c.w*100:null;
+function mean(p){let n=0;const a={};SENS.forEach(([k])=>a[k]=0);p.evals.forEach(e=>{n+=e.n;SENS.forEach(([k])=>a[k]+=e.s[k]*e.n)});SENS.forEach(([k])=>a[k]=n?a[k]/n:null);return{n,s:a}}
+function badge(c){if(!c.w)return '<span class="tag n">배합 미입력</span>';return c.est?'<span class="tag e">영양성분 추정치 · 추정값 포함</span>':'<span class="tag m">영양성분 추정치 · 원재료 실측값 기반</span>'}
+function bars(items,max=5){return items.map(([l,v,v2])=>`<div class="br"><span>${l}</span><div><div class="bar"><i style="width:${v==null?0:v/max*100}%"></i></div>${v2===undefined?'':`<div class="bar"><i class="b2" style="width:${v2==null?0:v2/max*100}%"></i></div>`}</div><span style="text-align:right">${f(v)}${v2===undefined?'':'<br>'+f(v2)}</span></div>`).join('')}
+
+/* 모달 */
+function closeM(){$('#modal').classList.remove('on');$('#modal').innerHTML=''}
+function form(title,fields,ok,o={}){const m=$('#modal');
+ m.innerHTML=`<div class="sheet"><h3>${title}</h3>${o.msg?`<p class="mut">${o.msg}</p>`:''}<div class="fg">${fields.map(x=>{const full=(!x.t||x.t==='area'||x.t==='select')?'full':'';let inp;
+  if(x.t==='select')inp=`<select id="f_${x.k}">${x.o.map(([v,l])=>`<option value="${v}" ${v==x.v?'selected':''}>${l}</option>`).join('')}</select>`;
+  else if(x.t==='area')inp=`<textarea id="f_${x.k}" rows="${x.r||5}">${esc(x.v)}</textarea>`;
+  else inp=`<input id="f_${x.k}" type="${x.t||'text'}" ${x.t==='number'?'step="any" inputmode="decimal"':''} value="${esc(x.v)}">`;
+  return `<label class="${full}">${x.l}${inp}</label>`}).join('')}</div><div class="row"><button class="btn" onclick="closeM()">취소</button>${o.del?'<button class="btn dng" id="delb">삭제</button>':''}${o.noOk?'':`<button class="btn pri" id="okb">${o.label||'저장'}</button>`}</div></div>`;
+ m.classList.add('on');
+ if(!o.noOk)$('#okb').onclick=()=>{const v={};fields.forEach(x=>v[x.k]=$('#f_'+x.k).value);const r=ok(v);if(typeof r==='string'){let e=$('#ferr');if(!e){e=document.createElement('div');e.id='ferr';e.className='box w';$('#modal .row').before(e)}e.textContent=r}else if(r!==false)closeM()};
+ if(o.del)$('#delb').onclick=()=>{closeM();ask(o.del.msg,o.del.fn)}}
+function ask(msg,fn){form(msg,[],()=>{fn()},{label:'삭제',msg:'삭제하면 되돌릴 수 없습니다.'})}
+
+/* 시제품 */
+function addProto(){const n=Math.max(0,...S.protos.map(p=>p.round))+1;
+ form('시제품 등록',[{k:'name',l:'이름',v:n+'차 시제품'},{k:'date',l:'제조일',t:'date',v:''},{k:'units',l:'완성 수량 (개)',t:'number',v:n===2?50:''},{k:'fw',l:'완제품 총중량 (g, 실측 시 입력)',t:'number',v:''},{k:'copy',l:'배합 불러오기',t:'select',v:'',o:[['','빈 배합으로 시작'],...S.protos.map(p=>[p.id,p.name+' 배합 복사'])]},{k:'memo',l:'메모 (변경점 등)',t:'area',r:3,v:''}],v=>{
+  if(!v.name.trim())return '시제품 이름을 입력하세요.';const src=S.protos.find(p=>p.id===v.copy);
+  const p={id:uid(),name:v.name.trim(),round:n,date:v.date,memo:v.memo,units:num(v.units)>0?num(v.units):null,fw:num(v.fw)>0?num(v.fw):null,recipe:src?src.recipe.map(r=>({...r})):[],measured:{},evals:[]};
+  S.protos.push(p);ui.pid=p.id;save();render()})}
+function editProto(id){const p=S.protos.find(x=>x.id===id);
+ form('시제품 수정',[{k:'name',l:'이름',v:p.name},{k:'date',l:'제조일',t:'date',v:p.date},{k:'units',l:'완성 수량 (개)',t:'number',v:p.units==null?'':p.units},{k:'fw',l:'완제품 총중량 (g, 실측 시 입력)',t:'number',v:p.fw==null?'':p.fw},{k:'memo',l:'메모',t:'area',r:3,v:p.memo}],v=>{
+  if(!v.name.trim())return '시제품 이름을 입력하세요.';if((v.units!==''&&!(num(v.units)>0))||(v.fw!==''&&!(num(v.fw)>0)))return '완성 수량과 완제품 총중량은 0보다 큰 값으로 입력하세요.';Object.assign(p,{name:v.name.trim(),date:v.date,memo:v.memo,units:num(v.units),fw:num(v.fw)});save();render()},
+  S.protos.length>1?{del:{msg:`"${esc(p.name)}"을(를) 삭제할까요?`,fn:()=>{S.protos=S.protos.filter(x=>x.id!==id);ui.pid=null;save();render()}}}:{})}
+function openP(id,tab){ui.pid=id;ui.tab=tab;render()}
+
+/* 원재료 */
+function editIng(id){const i=S.ings.find(x=>x.id===id)||{};
+ const fl=[{k:'name',l:'원재료명 (당류=제품 표시값 그대로, 당알코올은 별도 입력)',v:i.name||''},{k:'basis',l:'데이터 구분',t:'select',v:i.basis||'estimated',o:[['estimated','추정값 (문헌·표시사항 등)'],['measured','실측값 (분석 성적서)']]},
+  {k:'base',l:'영양성분 표시 기준량 (g) · 라벨의 "○○g당"',t:'number',v:i.base||100},...NUT.map(([k,l,u])=>({k,l:`${l} (${u}/기준량)`,t:'number',v:i.rawv&&i.rawv[k]!=null?i.rawv[k]:(i[k]==null?'':i[k])})),{k:'note',l:'출처·메모',t:'area',r:2,v:i.note||''}];
+ form(id?'원재료 수정':'원재료 등록',fl,v=>{if(!v.name.trim())return '원재료명을 입력하세요.';if(NUT.some(([k])=>num(v[k])!=null&&num(v[k])<0))return '영양성분은 0 이상으로 입력하세요.';
+  const bs=num(v.base);if(!bs||bs<=0)return '표시 기준량은 0보다 큰 값(g)으로 입력하세요.';const o=i.id?i:{id:uid()};o.name=v.name.trim();o.basis=v.basis;o.note=v.note;o.base=bs;o.rawv={};NUT.forEach(([k])=>{const r=num(v[k]);o.rawv[k]=r;o[k]=r==null?null:r*100/bs});
+  if(!i.id)S.ings.push(o);save();render()},
+  id?{del:{msg:`"${esc(i.name)}"을(를) 삭제할까요? 배합에서도 제외됩니다.`,fn:()=>{S.ings=S.ings.filter(x=>x.id!==id);S.protos.forEach(p=>p.recipe=p.recipe.filter(r=>r.id!==id));save();render()}}}:{})}
+
+/* 배합 */
+function addRow(){cur().recipe.push({id:S.ings[0]?S.ings[0].id:'',g:''});save();render()}
+function setI(i,v){cur().recipe[i].id=v;save();upd()}
+function setG(i,v){cur().recipe[i].g=v;save();upd()}
+function delRow(i){cur().recipe.splice(i,1);save();render()}
+function setM(k,v){const p=cur();p.measured[k]=num(v);save();const c=calc(p);const e=$('#d_'+k);if(e)e.textContent=dif(per(c,k),p.measured[k],1)}
+function upd(){const p=cur(),c=calc(p);const r=$('#res');if(!r)return;extra(p);$('#tw').innerHTML=`총 배합량 <b>${f(c.w,1)} g</b> ${badge(c)}`+(p.recipe.some(r=>+r.g<0)?'<div class="box w">0 미만의 배합량은 계산에서 제외됩니다.</div>':'');
+ r.innerHTML=`<table><tr><th>성분</th><th>총량<br>(추정치)</th><th>100g당<br>(추정치)</th><th>실측<br>100g당</th><th>차이</th></tr>${NUT.map(([k,l,u])=>{const x=c.t[k],pv=per(c,k),mv=p.measured[k];
+  return `<tr><td>${l} <small class="mut">${u}</small>${x.m&&c.w?' <span title="미입력 원재료가 있어 이 성분은 산출하지 않았습니다 (0으로 처리하지 않음)" class="neg">⚠</span>':''}</td><td>${c.w&&!x.m?f(x.v,1):'—'}</td><td><b>${f(pv,1)}</b></td><td><input type="number" step="any" inputmode="decimal" value="${mv==null?'':mv}" oninput="setM('${k}',this.value)"></td><td id="d_${k}">${dif(pv,mv,1)}</td></tr>`}).join('')}</table>`}
+function vRecipe(){const p=cur();
+ return `<h2>배합·영양성분 <small class="mut">${esc(p.name)}</small></h2>
+ <div class="card"><h3>배합량 (g)</h3>${S.ings.length?'':'<div class="empty">먼저 [원재료] 탭에서 원재료와 영양성분을 등록하세요.</div>'}
+ ${p.recipe.map((r,i)=>`<div class="rr"><select onchange="setI(${i},this.value)">${S.ings.map(x=>`<option value="${x.id}" ${x.id===r.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select><input type="number" step="any" inputmode="decimal" min="0" placeholder="g" value="${esc(r.g)}" oninput="setG(${i},this.value)"><button class="btn sm" aria-label="행 삭제" onclick="delRow(${i})">×</button></div>`).join('')}
+ ${S.ings.length?'<button class="btn" onclick="addRow()">+ 원재료 추가</button>':''}<div class="mut" id="tw" style="margin-top:10px"></div>${p.recipe.length?'':p1Btn(p)}</div>
+ <div class="card" id="snap"></div>
+ <div class="card"><h3>원재료별 투입량·영양성분 (추정치)</h3><div class="tw" id="ires"></div></div>
+ <div class="card"><h3>영양성분 추정치 — 전체 배합</h3><div class="tw" id="res"></div><p class="mut">추정치는 원재료 표시값을 배합량에 비례해 합산한 값이며 가열·수분 손실은 반영하지 않습니다. 영양정보가 없는 성분은 0이 아니라 "—"로 두고 산출하지 않습니다. 완제품 분석 결과는 "실측" 칸에 따로 입력해 구분하세요.</p></div>
+ <div class="card"><h3>완성 수량 · 1개당 영양성분 (추정치)</h3><div class="fg"><label>완성 수량 (개)<input type="number" min="1" step="1" inputmode="numeric" value="${p.units==null?'':p.units}" oninput="setU('units',this.value)"></label><label>완제품 총중량 (g)<input type="number" min="0" step="any" inputmode="decimal" value="${p.fw==null?'':p.fw}" oninput="setU('fw',this.value)"></label></div><p class="mut">투입량 합계(총 배합량)와 완제품 중량은 서로 다른 값입니다. 가열·수분 손실로 달라질 수 있어 추정하지 않으며, 실제로 잰 값을 입력하세요.</p><div class="tw" id="unitres"></div></div>
+ <div class="card"><h3>그래프</h3><div id="cht"></div></div>`}
+
+/* 관능평가 */
+function editEval(id){const p=cur(),e=p.evals.find(x=>x.id===id)||{s:{}};
+ const fl=[{k:'label',l:'평가 이름',v:e.label||'소비자 평가'},{k:'n',l:'평가 인원 (명)',t:'number',v:e.n||''},...SENS.map(([k,l])=>({k,l:l+' (0~5)',t:'number',v:e.s[k]==null?'':e.s[k]}))];
+ form(id?'평균 점수 수정':'평균 점수 입력 (집계)',fl,v=>{const n=num(v.n);if(!n||n<1)return '평가 인원은 1명 이상으로 입력하세요.';if(!SENS.every(([k])=>{const x=num(v[k]);return x!=null&&x>=0&&x<=5}))return '모든 항목을 0~5 사이 숫자로 입력하세요.';
+  const o=e.id?e:{id:uid(),s:{}};o.label=v.label.trim()||'소비자 평가';o.type='avg';o.n=Math.round(n);SENS.forEach(([k])=>o.s[k]=num(v[k]));if(!e.id)p.evals.push(o);save();render()},
+  {msg:'이미 집계된 평균 점수를 입력하는 화면입니다. 응답자별 점수는 [+ 개인별 점수]로 입력하세요. 모든 항목은 0~5점입니다.',...(id?{del:{msg:'이 평가를 삭제할까요?',fn:()=>{p.evals=p.evals.filter(x=>x.id!==id);save();render()}}}:{})})}
+function vSensOld(){const p=cur(),m=mean(p);
+ return `<h2>관능평가 <small class="mut">${esc(p.name)}</small></h2>
+ <div class="card"><h3>항목별 평균 · 총 ${m.n}명 · 5점 만점</h3>${m.n?bars(SENS.map(([k,l])=>[l,m.s[k]])):'<div class="empty">아직 입력된 평가가 없습니다.</div>'}</div>
+ <div class="card"><div class="between"><h3>평가 기록</h3><button class="btn pri" onclick="editEval()">+ 평가 입력</button></div>
+ ${p.evals.map(e=>`<div class="ing"><div><b>${esc(e.label)}</b> <span class="tag n">${e.n}명</span><div class="mut">${SENS.map(([k,l])=>l+' '+f(e.s[k])).join(' / ')}</div></div><button class="btn sm" onclick="editEval('${e.id}')">수정</button></div>`).join('')||'<div class="empty">평가 기록이 없습니다.</div>'}</div>`}
+
+/* 비교 */
+function vCmpOld(){if(S.protos.length<2)return `<h2>시제품 비교</h2><div class="card empty">비교하려면 시제품이 2개 이상 필요합니다.<br>대시보드에서 2차 시제품을 등록하세요.<div class="row" style="justify-content:center"><button class="btn pri" onclick="addProto()">+ 시제품 등록</button></div></div>`;
+ if(!S.protos.find(p=>p.id===ui.a))ui.a=S.protos[0].id;if(!S.protos.find(p=>p.id===ui.b)||ui.b===ui.a)ui.b=(S.protos.find(p=>p.id!==ui.a)||S.protos[1]).id;
+ const A=S.protos.find(p=>p.id===ui.a),B=S.protos.find(p=>p.id===ui.b),ma=mean(A),mb=mean(B),ca=calc(A),cb=calc(B);
+ const opts=sel=>S.protos.map(p=>`<option value="${p.id}" ${p.id===sel?'selected':''}>${esc(p.name)}</option>`).join('');
+ return `<h2>시제품 비교</h2><div class="card"><div class="fg"><label>기준 (A)<select onchange="ui.a=this.value;render()">${opts(ui.a)}</select></label><label>비교 (B)<select onchange="ui.b=this.value;render()">${opts(ui.b)}</select></label></div></div>
+ <div class="card"><h3>관능평가 평균</h3><div class="mut">진한 막대 A ${esc(A.name)} (${ma.n}명) · 청록 막대 B ${esc(B.name)} (${mb.n}명)</div><div class="mut">A: ${comp(A)} / B: ${comp(B)}</div>${!ma.n||!mb.n?'<div class="box w">평가 데이터가 없는 시제품이 있어 비교할 수 없는 항목은 "—"로 표시됩니다.</div>':''}${bars(SENS.map(([k,l])=>[l,ma.s[k],mb.s[k]]))}
+ <div class="tw"><table><tr><th>항목</th><th>A</th><th>B</th><th>B−A</th></tr>${SENS.map(([k,l])=>`<tr><td>${l}</td><td>${f(ma.s[k],2)}</td><td>${f(mb.s[k],2)}</td><td class="${dcls(ma.s[k],mb.s[k])}">${dif(ma.s[k],mb.s[k])}</td></tr>`).join('')}</table></div></div>
+ <div class="card"><h3>영양성분 100g당 (계산값)</h3><div class="mut">A ${badge(ca)} B ${badge(cb)}</div><div class="tw"><table><tr><th>성분</th><th>A</th><th>B</th><th>B−A</th></tr>${NUT.map(([k,l,u])=>{const a=per(ca,k),b=per(cb,k);return `<tr><td>${l} <small class="mut">${u}</small></td><td>${f(a)}</td><td>${f(b)}</td><td class="${dcls(a,b)}">${dif(a,b,1)}</td></tr>`}).join('')}</table></div></div>`}
+
+/* 원재료 목록·대시보드 */
+function vIngs(){return `<h2>원재료 영양성분</h2><div class="card"><div class="between"><h3>등록된 원재료 ${S.ings.length}종 · 100g당</h3><button class="btn pri" onclick="editIng()">+ 원재료 등록</button></div>
+ ${S.ings.map(i=>`<div class="ing"><div><b>${esc(i.name)}</b> <span class="tag ${i.basis==='measured'?'m':'e'}">${i.basis==='measured'?'실측값':'추정값'}</span><div class="mut">100g 환산: ${NUT.map(([k,l,u])=>l+' '+f(i[k])).join(' / ')}</div>${i.base&&i.base!==100?`<div class="mut">라벨 기준 ${f(i.base)}g당 입력값을 100g 기준으로 환산했습니다.</div>`:''}${i.note?`<div class="mut">${esc(i.note)}</div>`:''}</div><button class="btn sm" onclick="editIng('${i.id}')">수정</button></div>`).join('')||'<div class="empty">등록된 원재료가 없습니다. 값을 입력하지 않은 항목은 "—"로 표시되며 계산에서 미입력으로 처리됩니다.</div>'}</div>`}
+function vDash(){const ev=S.protos.reduce((a,p)=>a+mean(p).n,0);
+ return `<div class="between"><h2>대시보드</h2><button class="btn pri" onclick="addProto()">+ 시제품 등록</button></div>
+ <div class="stats"><div><b>${S.protos.length}</b><small>시제품</small></div><div><b>${S.ings.length}</b><small>원재료</small></div><div><b>${ev}</b><small>누적 평가 인원</small></div></div>
+ <div class="grid">${S.protos.map(p=>{const c=calc(p),m=mean(p);return `<div class="card"><div class="between"><h3 style="margin:0">${esc(p.name)}${p.hypo?' <span class="tag e">가설·미검증</span>':''}</h3><span class="tag n">${p.date||'제조일 미입력'}</span></div>
+  ${p.memo?`<p class="mut" style="margin:6px 0">${esc(p.memo)}</p>`:''}
+  <div class="mut">완성 수량 ${p.units!=null?p.units+'개':'미입력'} · 완제품 총중량 ${p.fw!=null?f(p.fw)+' g':'미입력'}</div><div style="margin:8px 0">${badge(c)}</div>
+  ${c.w?`<div class="mut">100g당(추정치) · 당류 <b>${f(per(c,'sugar'))}</b> g · 단백질 <b>${f(per(c,'protein'))}</b> g · 열량 <b>${f(per(c,'kcal'),0)}</b> kcal</div>`:''}
+  <div class="mut" style="margin-top:4px">${m.n?`관능평가 ${m.n}명 · 단맛 ${f(m.s.sweet)} · 바삭함 ${f(m.s.crisp)} · 구매 의향 ${f(m.s.intent)}`:'관능평가 미입력'}</div>
+  <div class="row"><button class="btn sm pri" onclick="openP('${p.id}','recipe')">배합·영양</button><button class="btn sm" onclick="openP('${p.id}','sens')">관능평가</button><button class="btn sm" onclick="editProto('${p.id}')">수정</button></div></div>`}).join('')}</div>
+ ${S.protos.length===1?'<div class="card empty">2차 시제품은 [+ 시제품 등록]에서 추가하세요. 1차 배합을 복사해 시작할 수 있습니다.</div>':''}
+ <div class="card"><h3>데이터 백업</h3><p class="mut">데이터는 이 브라우저에 저장됩니다. 기기를 옮기거나 초기화 전에 내보내 두세요.</p><div class="row" style="margin-top:0"><button class="btn" onclick="exp()">내보내기</button><button class="btn" onclick="imp()">가져오기</button></div></div>`}
+function exp(){form('데이터 내보내기',[{k:'d',l:'아래 내용을 전체 복사해 보관하세요',t:'area',r:10,v:JSON.stringify(S)}],()=>{},{noOk:true})}
+function imp(){form('데이터 가져오기',[{k:'d',l:'내보낸 데이터를 붙여넣으세요',t:'area',r:10,v:''}],v=>{try{const d=JSON.parse(v.d);if(!d.ings||!d.protos||!d.protos.length)throw 0;S=d;S.analyses=S.analyses||[];S.targets=S.targets||{};S.sensCfg=S.sensCfg||{};S.cmpRuns=S.cmpRuns||[];S.protos.forEach(p=>(p.evals||[]).forEach(e=>{if(!e.type)e.type='avg'}));S.protos.forEach(p=>{if(p.units==null)p.units=p.round===1?13:p.round===2?50:null;if(p.fw===undefined)p.fw=null});ui.pid=null;save();render()}catch(e){return '올바른 내보내기 데이터가 아닙니다.'}},{label:'가져오기',msg:'현재 데이터가 가져온 데이터로 교체됩니다.'})}
+
+/* AI 분석: 계산(localAn·cand의 per)은 앱이, 해석·제안 문장은 AI가 담당 */
+const ATTR={sweet:'단맛',dry:'텁텁함',crisp:'바삭함',sticky:'꾸덕함'};
+const PK=Object.fromEntries.bind(Object);
+function localAn(p){const c=calc(p);const rows=p.recipe.map(r=>({i:S.ings.find(x=>x.id===r.id),g:+r.g||0})).filter(x=>x.i&&x.g>0);
+ const miss=[];rows.forEach(({i})=>NUT.forEach(([k,l])=>{if(i[k]==null&&k!=='polyol')miss.push({n:i.name,k,l})}));
+ const contrib={};['sugar','protein'].forEach(k=>contrib[k]=c.t[k].v?rows.filter(({i})=>i[k]!=null).map(({i,g})=>({n:i.name,pct:i[k]*g/100/c.t[k].v*100})).sort((a,b)=>b.pct-a.pct).slice(0,3):[]);
+ return{c,rows,miss,contrib,per:PK(NUT.map(([k])=>[k,per(c,k)]))}}
+const blockers=L=>!L.rows.length?['배합량이 입력되지 않았습니다. [배합·영양] 탭에서 입력하세요.']:L.miss.filter(m=>m.k==='sugar'||m.k==='protein').map(m=>`${m.n}: ${m.l} 값 입력 필요`);
+function cand(L,x){const map={};L.rows.forEach(({i,g})=>map[i.id]=g);const list=[];
+ (Array.isArray(x.changes)?x.changes:[]).forEach(y=>{const i=S.ings.find(z=>z.id===y.ingredientId),g=num(y.newGrams);if(!i||g==null||g<0||g>10000)return;list.push({n:i.name,from:map[i.id]||0,to:g});map[i.id]=g});
+ const recipe=Object.keys(map).map(id=>({id,g:map[id]})),c=calc({recipe}),arr=v=>Array.isArray(v)?v.map(String).slice(0,6):[];
+ return{name:String(x.name||'후보'),hyp:String(x.hypothesis||''),list,recipe:recipe.map(r=>({id:r.id,n:(S.ings.find(z=>z.id===r.id)||{}).name,g:r.g})),per:PK(NUT.map(([k])=>[k,per(c,k)])),est:c.est,pros:arr(x.expectedPros),cons:arr(x.expectedCons),verify:String(x.verify||'')}}
+function parseAI(t,L){const s=t.indexOf('{'),e=t.lastIndexOf('}');if(s<0||e<s)throw new Error('AI 응답을 해석하지 못했습니다. 다시 실행해 주세요.');
+ const j=JSON.parse(t.slice(s,e+1)),arr=v=>Array.isArray(v)?v.map(String).slice(0,8):[],ls=v=>Array.isArray(v)?v:[];
+ return{str:arr(j.nutritionStrengths),weak:arr(j.nutritionWeaknesses),obs:arr(j.recipeObservations),sens:String(j.sensorySummary||''),
+  pri:ls(j.priorities).filter(x=>ATTR[x.attr]).slice(0,4).map(x=>({attr:x.attr,reason:String(x.reason||''),basis:String(x.basis||'')})),
+  cands:ls(j.candidates).slice(0,3).map(x=>cand(L,x)),ideas:ls(j.newIngredientIdeas).slice(0,5).map(x=>({n:String(x.name||''),why:String(x.why||'')})),needs:arr(j.needs)}}
+function mkPrompt(L,m){const d={targetsGramsPer100g:{sugarMax:S.targets.sugar==null?null:S.targets.sugar,proteinMin:S.targets.protein==null?null:S.targets.protein},
+ recipe:L.rows.map(({i,g})=>({id:i.id,name:i.name,grams:g,sharePct:+(g/L.c.w*100).toFixed(1),dataBasis:i.basis})),calculatedPer100g:L.per,includesEstimatedIngredientData:L.c.est,sugarSourcesPct:L.contrib.sugar,proteinSourcesPct:L.contrib.protein,
+ sensory:{panelSize:m.n,scale:'0~5',means:m.n?m.s:null},sensoryCriteria:S.sensCfg||{},registeredIngredientsPer100g:S.ings.map(i=>({id:i.id,name:i.name,...PK(NUT.map(([k])=>[k,i[k]]))}))};
+ return `당신은 식품 R&D 보조 분석가입니다. 저당·고단백 초콜릿 크런치볼 시제품 데이터를 분석하세요. 한국어로 답하세요.\n규칙:\n1. 아래 데이터에 있는 수치만 인용하세요. 새로운 영양 수치, 예상 영양값, 예상 관능 점수를 만들지 마세요. 후보의 영양값은 앱이 따로 계산합니다.\n2. 개선 후보의 changes에는 registeredIngredientsPer100g에 있는 ingredientId와 새 배합량(newGrams, g)만 쓰세요. 등록되지 않은 원재료 아이디어는 newIngredientIdeas에 이름과 이유만 쓰고 영양값은 쓰지 마세요.\n3. 모든 후보는 검증 전 가설입니다. expectedPros/expectedCons는 정성적 설명만 쓰고 수치는 쓰지 마세요.\n4. 정보가 부족하거나 null인 값이 판단에 필요하면 needs에 추가 입력을 요청하세요. 관능평가가 없으면 sensorySummary와 priorities는 비우세요.\n5. 관능 점수는 높을수록 해당 특성이 강하다는 뜻입니다. sensoryCriteria에 사용자가 정한 좋은 방향(d: high/low)과 기준점(t)이 있으면 그것을 우선 사용하고 없는 항목만 일반적 해석을 가정하세요. 텁텁함·꾸덕함·바삭함이 좋은지 나쁜지는 데이터에 정의되어 있지 않으므로 일반적 해석 가정을 reason에 밝히세요. priorities는 개선이 시급한 순서(단맛 sweet, 텁텁함 dry, 바삭함 crisp, 꾸덕함 sticky 중)로 나열하고 basis에 근거가 된 입력 수치를 적으세요.\n6. 후보는 2~3개.\n출력은 JSON 하나만(설명·코드블록 금지):\n{"nutritionStrengths":[],"nutritionWeaknesses":[],"recipeObservations":[],"sensorySummary":"","priorities":[{"attr":"sweet|dry|crisp|sticky","reason":"","basis":""}],"candidates":[{"name":"","hypothesis":"","changes":[{"ingredientId":"","newGrams":0}],"expectedPros":[],"expectedCons":[],"verify":""}],"newIngredientIdeas":[{"name":"","why":""}],"needs":[]}\n\n데이터:\n${JSON.stringify(d)}`}
+function setT(k,v){S.targets[k]=num(v);save()}
+async function runAI(){const p=cur(),L=localAn(p);if(blockers(L).length)return;const m=mean(p);
+ const a={id:uid(),at:new Date().toISOString(),pid:p.id,pname:p.name,recipe:L.rows.map(({i,g})=>({name:i.name,g,share:g/L.c.w*100})),per:L.per,est:L.c.est,miss:[...new Set(L.miss.map(x=>`${x.n}(${x.l})`))].slice(0,12),sens:m,contrib:L.contrib,targets:{...S.targets},ai:null,err:null};
+ S.analyses.unshift(a);ui.aid=a.id;ui.busy=true;save();render();
+ try{const sm=typeof claude==='undefined'?null:await claude.use('sample');if(!sm)throw new Error('이 환경에서는 AI 기능을 사용할 수 없습니다. 위의 계산 분석만 저장되었습니다.');
+  const r=await sm(mkPrompt(L,m),{modelTier:'complex',cache:false});a.ai=parseAI(r.text,L)}catch(e){a.err=e.code==='not_granted'?'AI 사용 권한이 허용되지 않았습니다. 계산 분석만 저장되었습니다.':(e.message||'AI 분석에 실패했습니다.')}
+ ui.busy=false;save();render()}
+function regCand(aid,ix){const c=S.analyses.find(x=>x.id===aid).ai.cands[ix],n=Math.max(...S.protos.map(p=>p.round))+1;
+ const p={id:uid(),name:'AI 가설 '+n+'차 · '+c.name,round:n,date:'',memo:'AI 제안 가설(미검증): '+c.hyp,hypo:true,recipe:c.recipe.filter(r=>r.g>0&&S.ings.find(x=>x.id===r.id)).map(r=>({id:r.id,g:r.g})),measured:{},evals:[]};
+ S.protos.push(p);ui.pid=p.id;ui.tab='recipe';save();render()}
+function det(a){const ai=a.ai,tg=a.targets||{},ul=x=>x.length?'<ul>'+x.map(y=>`<li>${esc(y)}</li>`).join('')+'</ul>':'<div class="mut">—</div>';
+ const src=k=>a.contrib[k]&&a.contrib[k].length?a.contrib[k].map(x=>`${esc(x.n)} ${f(x.pct,0)}%`).join(', '):'—';
+ const gap=(k,l,t,d)=>t==null?'':`<div>${l} ${f(a.per[k])} g · 목표 ${d} ${f(t)} g → <b>${d==='≤'?(a.per[k]<=t?'목표 이내':'목표 초과'):(a.per[k]>=t?'목표 이상':'목표 미달')}</b></div>`;
+ return `<h3>${esc(a.pname)} <span class="mut">${new Date(a.at).toLocaleString('ko-KR')}</span></h3>
+ <div class="sec" style="border:0;margin:0;padding:0"><div class="between"><b>① 실제 계산 (입력 데이터 기반)</b><span class="tag ${a.est?'e':'m'}">${a.est?'추정값 포함':'원재료 실측 기반'} · 계산값</span></div>
+ <p class="mut">배합: ${a.recipe.map(r=>`${esc(r.name)} ${f(r.g)}g (${f(r.share,0)}%)`).join(', ')}</p>
+ <div class="tw"><table><tr><th>성분</th><th>100g당</th></tr>${NUT.map(([k,l,u])=>`<tr><td>${l} <small class="mut">${u}</small></td><td><b>${f(a.per[k])}</b></td></tr>`).join('')}</table></div>
+ <div class="mut" style="margin-top:6px">당류 기여 상위: ${src('sugar')}<br>단백질 기여 상위: ${src('protein')}</div>${gap('sugar','당류',tg.sugar,'≤')}${gap('protein','단백질',tg.protein,'≥')}
+ ${a.miss.length?`<div class="box w">미입력 영양값이 있어 해당 성분은 산출하지 않았습니다: ${esc(a.miss.join(', '))}</div>`:''}
+ ${a.sens.n?`<b>관능평가 평균 (${a.sens.n}명)</b>`+bars(SENS.map(([k,l])=>[l,a.sens.s[k]])):'<div class="mut">관능평가 데이터 없음</div>'}</div>
+ <div class="sec"><div class="between"><b>② AI 해석·제안</b><span class="tag e">AI 제안 · 미검증 가설</span></div>
+ ${a.err?`<div class="box w">${esc(a.err)}</div>`:''}${!ai&&!a.err?'<div class="mut">AI가 분석 중입니다…</div>':''}
+ ${ai?`<b>영양적 장점</b>${ul(ai.str)}<b>영양적 단점</b>${ul(ai.weak)}<b>배합 관찰</b>${ul(ai.obs)}${ai.sens?`<b>관능평가 해석</b><p>${esc(ai.sens)}</p>`:''}
+ <b>개선 우선순위</b>${ai.pri.length?'<ol>'+ai.pri.map(q=>`<li><b>${ATTR[q.attr]}</b> — ${esc(q.reason)}<div class="mut">근거: ${esc(q.basis)}</div></li>`).join('')+'</ol>':'<div class="mut">—</div>'}
+ <b>배합 개선 후보</b><p class="mut">후보의 영양값은 AI가 아닌 앱이 입력된 원재료 데이터로 계산했습니다. 관능 변화는 예측하지 않으며 시제품 제조·평가 전까지는 가설입니다.</p>
+ ${ai.cands.map((c,ix)=>`<div class="box a"><div class="between"><b>${esc(c.name)}</b><span class="tag e">가설</span></div><p>${esc(c.hyp)}</p>
+  ${c.list.length?ul(c.list.map(x=>`${x.n}: ${f(x.from)} g → ${f(x.to)} g`)):''}
+  <div class="tw"><table><tr><th>100g당 (계산)</th><th>기존</th><th>후보</th><th>차이</th></tr>${NUT.map(([k,l,u])=>`<tr><td>${l} <small class="mut">${u}</small></td><td>${f(a.per[k])}</td><td>${f(c.per[k])}</td><td>${dif(a.per[k],c.per[k],1)}</td></tr>`).join('')}</table></div>
+  <b>예상 장점</b>${ul(c.pros)}<b>예상 단점</b>${ul(c.cons)}${c.verify?`<div class="mut">검증 방법: ${esc(c.verify)}</div>`:''}
+  <div class="row"><button class="btn sm" onclick="regCand('${a.id}',${ix})">가설 시제품으로 등록</button></div></div>`).join('')||'<div class="mut">—</div>'}
+ ${ai.ideas.length?`<b>검토할 신규 원재료 (영양정보 입력 후 계산 가능)</b>${ul(ai.ideas.map(x=>x.n+' — '+x.why))}`:''}
+ ${ai.needs.length?`<div class="box w"><b>AI가 요청한 추가 입력</b>${ul(ai.needs)}</div>`:''}`:''}</div>`}
+function cmpAn(a,b){const pri=x=>x.ai&&x.ai.pri.length?x.ai.pri.map((q,i)=>`${i+1}.${ATTR[q.attr]}`).join(' '):'AI 분석 없음';
+ return `<div class="tw"><table><tr><th>100g당·평균</th><th>이전</th><th>이번</th><th>변화</th></tr>${NUT.map(([k,l])=>`<tr><td>${l}</td><td>${f(b.per[k])}</td><td>${f(a.per[k])}</td><td>${dif(b.per[k],a.per[k],1)}</td></tr>`).join('')}${SENS.map(([k,l])=>`<tr><td>${l}</td><td>${f(b.sens.s[k],2)}</td><td>${f(a.sens.s[k],2)}</td><td>${dif(b.sens.s[k],a.sens.s[k])}</td></tr>`).join('')}</table></div>
+ <p class="mut">이전 배합: ${b.recipe.map(r=>esc(r.name)+' '+f(r.g)+'g').join(', ')}<br>이번 배합: ${a.recipe.map(r=>esc(r.name)+' '+f(r.g)+'g').join(', ')}<br>개선 우선순위 — 이전: ${pri(b)} / 이번: ${pri(a)}</p>`}
+function vAI(){const p=cur(),L=localAn(p),bl=blockers(L),m=mean(p),mine=S.analyses.filter(x=>x.pid===p.id);
+ if(!S.analyses.find(x=>x.id===ui.aid))ui.aid=mine[0]?mine[0].id:null;const a=S.analyses.find(x=>x.id===ui.aid);
+ const warn=[...new Set(L.miss.filter(x=>x.k!=='sugar'&&x.k!=='protein').map(x=>`${x.n}(${x.l})`))].slice(0,8);
+ const others=S.analyses.filter(x=>a&&x.id!==a.id);if(!others.find(x=>x.id===ui.cmpId))ui.cmpId=others[0]?others[0].id:null;const o=S.analyses.find(x=>x.id===ui.cmpId);
+ return `<h2>AI 분석 <small class="mut">${esc(p.name)}</small></h2>
+ <div class="card"><h3>목표 (선택, g/100g)</h3><div class="fg"><label>당류 상한<input type="number" step="any" inputmode="decimal" value="${S.targets.sugar==null?'':S.targets.sugar}" onchange="setT('sugar',this.value)"></label><label>단백질 하한<input type="number" step="any" inputmode="decimal" value="${S.targets.protein==null?'':S.targets.protein}" onchange="setT('protein',this.value)"></label></div>
+ <p class="mut">입력하지 않으면 "당류는 낮게, 단백질은 높게"라는 방향만 사용하며 임의의 목표값을 정하지 않습니다.</p>
+ ${bl.length?`<div class="box w"><b>추가 입력이 필요합니다</b>${'<ul>'+bl.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>'}<button class="btn sm" onclick="ui.tab='ings';render()">[원재료] 탭에서 입력</button></div>`:''}
+ ${warn.length&&!bl.length?`<div class="box">영양값이 비어 있는 항목: ${esc(warn.join(', '))}. 분석은 가능하지만 해당 성분의 합계는 실제보다 작을 수 있습니다.</div>`:''}
+ ${m.n?'':'<div class="box">관능평가 데이터가 없어 영양 분석만 진행됩니다.</div>'}
+ <div class="row"><button class="btn pri" ${bl.length||ui.busy?'disabled':''} onclick="runAI()">${ui.busy?'분석 중…':'분석 실행'}</button></div>
+ <p class="mut">실행하면 계산 결과가 먼저 저장되고, 이어서 AI 해석·제안이 추가됩니다. 데이터는 이 분석을 위해 AI에 전송됩니다.</p></div>
+ ${a?`<div class="card">${det(a)}</div>`:''}
+ <div class="card"><h3>저장된 분석 ${S.analyses.length}건</h3>${S.analyses.map(x=>`<div class="ing"><div><b>${esc(x.pname)}</b> <span class="tag ${x.ai?'e':'n'}">${x.ai?'AI 포함':'계산만'}</span><div class="mut">${new Date(x.at).toLocaleString('ko-KR')} · 당류 ${f(x.per.sugar)} / 단백질 ${f(x.per.protein)} g</div></div><span><button class="btn sm" onclick="ui.aid='${x.id}';render()">보기</button> <button class="btn sm dng" onclick="ask('이 분석을 삭제할까요?',()=>{S.analyses=S.analyses.filter(y=>y.id!=='${x.id}');save();render()})">삭제</button></span></div>`).join('')||'<div class="empty">아직 저장된 분석이 없습니다.</div>'}
+ ${a&&o?`<div class="sec"><label class="mut">이전 분석과 비교 (보고 있는 분석이 "이번")<select onchange="ui.cmpId=this.value;render()">${others.map(x=>`<option value="${x.id}" ${x.id===ui.cmpId?'selected':''}>${esc(x.pname)} · ${new Date(x.at).toLocaleString('ko-KR')}</option>`).join('')}</select></label>${cmpAn(a,o)}</div>`:''}</div>`}
+/* 1차 배합 · 추정치 표시 · 저장 */
+const PAL=['#4b2e2b','#0f9488','#b45309','#6366f1','#be185d','#65a30d'],NMF=Object.fromEntries(NUT.map(([k,l])=>[k,l])),SH={kcal:'열량',carb:'탄수',sugar:'당류',protein:'단백',fat:'지방'};
+const P1=[['밀크초콜릿',90],['탈지분유',100],['코코아',70],['오트밀',20]];
+const p1Btn=p=>p.round===1?`<div class="sec"><b>1차 실제 배합 불러오기</b><p class="mut">노브랜드 밀크초콜릿 90g · 탈지분유 100g · 코코아파우더 70g · 오트밀 20g을 원재료 데이터베이스에서 이름으로 찾아 입력합니다. 이름에 "밀크초콜릿", "탈지분유", "코코아", "오트밀"이 들어 있어야 하며, 같은 이름이 여러 개면 첫 번째가 선택되니 행의 선택 상자에서 확인하세요.</p><button class="btn pri" onclick="loadP1()">1차 배합 불러오기</button></div>`:'';
+function loadP1(){const p=cur(),miss=[],rec=[];P1.forEach(([key,g])=>{const m=S.ings.find(i=>i.name.includes(key));if(m)rec.push({id:m.id,g});else miss.push(key)});
+ if(miss.length){form('원재료 등록이 필요합니다',[],()=>{},{noOk:true,msg:'데이터베이스에서 찾지 못한 원재료: '+miss.join(', ')+'. [원재료] 탭에서 등록한 뒤 다시 시도하세요.'});return}
+ p.recipe=rec;save();render()}
+function saveSnap(){const p=cur(),L=localAn(p);if(!L.rows.length)return;
+ p.snap={at:new Date().toISOString(),w:L.c.w,est:L.c.est,recipe:L.rows.map(({i,g})=>({id:i.id,name:i.name,g})),total:Object.fromEntries(NUT.map(([k])=>[k,L.c.t[k].m?null:L.c.t[k].v])),per:L.per,missing:[...new Set(L.miss.map(x=>`${x.n}(${x.l})`))]};save();upd()}
+function snapHTML(p){const s=p.snap,cr=JSON.stringify(p.recipe.filter(r=>+r.g>0&&S.ings.find(i=>i.id===r.id)).map(r=>[r.id,+r.g]));const same=s&&JSON.stringify(s.recipe.map(r=>[r.id,r.g]))===cr;
+ return `<div class="between"><h3 style="margin:0">시제품에 저장</h3>${s?`<span class="tag ${same?'m':'e'}">${same?'현재 배합과 동일':'저장 후 변경됨'}</span>`:'<span class="tag n">저장 기록 없음</span>'}</div><p class="mut">입력한 배합은 자동으로 이 브라우저에 보관됩니다. [배합 저장]을 누르면 지금의 배합과 영양성분 추정치를 ${esc(p.name)}의 기록으로 확정합니다.${s?`<br>마지막 저장: ${new Date(s.at).toLocaleString('ko-KR')} · 총 ${f(s.w,1)} g`:''}</p><button class="btn pri" onclick="saveSnap()" ${p.recipe.some(r=>+r.g>0)?'':'disabled'}>배합 저장</button>`}
+function extra(p){const L=localAn(p),c=L.c,K5=['kcal','carb','sugar','protein','fat'];$('#snap').innerHTML=snapHTML(p);unitRes(p);
+ $('#ires').innerHTML=L.rows.length?`<table><tr><th>원재료</th><th>투입<br>g (%)</th>${K5.map(k=>`<th>${SH[k]}</th>`).join('')}</tr>${L.rows.map(({i,g})=>`<tr><td>${esc(i.name)}</td><td>${f(g,1)} (${f(g/c.w*100,1)})</td>${K5.map(k=>`<td>${i[k]==null?'—':f(i[k]*g/100,1)}</td>`).join('')}</tr>`).join('')}<tr><td><b>합계</b></td><td><b>${f(c.w,1)}</b></td>${K5.map(k=>`<td><b>${c.t[k].m?'—':f(c.t[k].v,1)}</b></td>`).join('')}</tr></table><p class="mut">열량 kcal, 그 외 g. 영양정보가 없는 칸은 "—"이며 해당 성분의 합계는 산출하지 않습니다.</p>`:'<div class="empty">배합량을 입력하면 표시됩니다.</div>';
+ const g6=['carb','sugar','protein','fat','satfat','fiber'],mx=Math.max(1,...g6.map(k=>L.per[k]).filter(v=>v!=null));
+ const stk=k=>c.t[k].m?'<div class="mut">산출 불가 (미입력 원재료 있음)</div>':c.t[k].v?`<div class="stk">${L.rows.map(({i,g},ix)=>`<i title="${esc(i.name)}" style="flex:${i[k]*g/100};background:${PAL[ix%PAL.length]}"></i>`).join('')}</div><div class="mut">${L.rows.map(({i,g})=>esc(i.name)+' '+f(i[k]*g/100/c.t[k].v*100,0)+'%').join(' · ')}</div>`:'<div class="mut">0</div>';
+ $('#cht').innerHTML=L.rows.length?`<b>100g당 영양성분 추정치 (g)</b>${bars(g6.map(k=>[NMF[k],L.per[k]]),mx)}<div class="mut">열량 ${f(L.per.kcal,0)} kcal · 나트륨 ${f(L.per.sodium,0)} mg (단위가 달라 막대에서 제외)</div><div class="sec"><b>원재료별 기여 비율</b><div class="lg">${L.rows.map(({i},ix)=>`<span><em style="background:${PAL[ix%PAL.length]}"></em>${esc(i.name)}</span>`).join('')}</div>${K5.map(k=>`<div style="margin-top:10px">${NMF[k]}${stk(k)}</div>`).join('')}</div>`:'<div class="empty">배합량을 입력하면 표시됩니다.</div>'}
+/* 관능평가: 평균 입력(avg)과 개인별(ind) 구분, 개선 항목 정리 */
+function meanOf(l){let n=0;const a={};SENS.forEach(([k])=>a[k]=0);l.forEach(e=>{n+=e.n;SENS.forEach(([k])=>a[k]+=e.s[k]*e.n)});SENS.forEach(([k])=>a[k]=n?a[k]/n:null);return{n,s:a}}
+function sdOf(l,k){if(l.length<2)return null;const m=l.reduce((a,e)=>a+e.s[k],0)/l.length;return Math.sqrt(l.reduce((a,e)=>a+(e.s[k]-m)**2,0)/(l.length-1))}
+const comp=p=>`평균 입력 ${meanOf(p.evals.filter(e=>e.type!=='ind')).n}명 · 개인별 ${p.evals.filter(e=>e.type==='ind').length}명`;
+const cfg=k=>(S.sensCfg||(S.sensCfg={}))[k]||(S.sensCfg[k]={});
+function setCfg(k,fd,v){const c=cfg(k);c[fd]=fd==='t'?num(v):v;save();const e=$('#impr');if(e)e.innerHTML=impHTML(cur())}
+function editInd(id){const p=cur(),e=p.evals.find(x=>x.id===id)||{s:{}},nI=p.evals.filter(x=>x.type==='ind').length;
+ const fl=[{k:'label',l:'평가자 (이름 또는 번호)',v:e.label||'평가자 '+(nI+1)},...SENS.map(([k,l])=>({k,l:l+' (0~5)',t:'number',v:e.s[k]==null?'':e.s[k]})),...(id?[]:[{k:'cont',l:'저장 후',t:'select',v:'1',o:[['1','다음 평가자 계속 입력'],['0','입력 종료']]}])];
+ form(id?'개인별 점수 수정':'개인별 점수 입력',fl,v=>{if(!SENS.every(([k])=>{const x=num(v[k]);return x!=null&&x>=0&&x<=5}))return '모든 항목을 0~5 사이 숫자로 입력하세요. (0점도 직접 입력해야 합니다)';
+  const o=e.id?e:{id:uid(),s:{}};o.type='ind';o.n=1;o.label=v.label.trim()||'평가자 '+(nI+1);SENS.forEach(([k])=>o.s[k]=num(v[k]));if(!e.id)p.evals.push(o);save();render();if(v.cont==='1'&&!id)setTimeout(()=>editInd(),0)},
+  {msg:'응답자 1명의 점수를 입력합니다. 평가 인원은 자동으로 1명으로 계산됩니다.',...(id?{del:{msg:'이 평가자의 점수를 삭제할까요?',fn:()=>{p.evals=p.evals.filter(x=>x.id!==id);save();render()}}}:{})})}
+function cfgHTML(){return `<div class="tw"><table><tr><th>항목</th><th>좋은 방향</th><th>기준점(0~5)</th></tr>${SENS.map(([k,l])=>{const c=cfg(k);return `<tr><td>${l}</td><td><select onchange="setCfg('${k}','d',this.value)" style="width:auto"><option value="">미설정</option><option value="high" ${c.d==='high'?'selected':''}>높을수록 좋음</option><option value="low" ${c.d==='low'?'selected':''}>낮을수록 좋음</option></select></td><td><input type="number" step="any" min="0" max="5" inputmode="decimal" style="width:70px" value="${c.t==null?'':c.t}" oninput="setCfg('${k}','t',this.value)"></td></tr>`}).join('')}</table></div>`}
+function impHTML(p){const m=mean(p);if(!m.n)return '<div class="empty">평가 데이터가 없어 정리할 수 없습니다.</div>';
+ const need=[],ok=[],pend=[];
+ SENS.forEach(([k,l])=>{const c=cfg(k),v=m.s[k];if(!c.d||c.t==null){pend.push(l);return}const gap=c.d==='high'?c.t-v:v-c.t;(gap>0?need:ok).push({l,v,t:c.t,d:c.d,gap})});
+ need.sort((a,b)=>b.gap-a.gap);
+ const cond=x=>x.d==='high'?`평균 ${f(x.v,2)} < 기준 ${f(x.t)} (${f(x.gap,2)}점 부족)`:`평균 ${f(x.v,2)} > 기준 ${f(x.t)} (${f(x.gap,2)}점 초과)`;
+ return `<div class="sec"><b>개선 필요 (격차 큰 순)</b>${need.length?'<ol>'+need.map(x=>`<li><b>${x.l}</b> — ${cond(x)}</li>`).join('')+'</ol>':'<div class="mut">기준을 설정한 항목 중 개선이 필요한 항목이 없습니다.</div>'}${ok.length?`<b>기준 충족</b><ul>${ok.map(x=>`<li>${x.l} — 평균 ${f(x.v,2)}, 기준 ${x.d==='high'?'≥':'≤'} ${f(x.t)}</li>`).join('')}</ul>`:''}${pend.length?`<div class="box">판단 보류 (좋은 방향·기준점 미입력): ${pend.join(', ')}</div>`:''}<p class="mut">입력된 평균(${m.n}명)과 직접 설정한 기준만으로 계산한 정리이며 AI 해석이 아닙니다. 배합 개선 후보는 [AI 분석]에서 확인하세요.</p><button class="btn sm" onclick="ui.tab='ai';render()">AI 분석으로 이동</button></div>`}
+function vSens(){const p=cur(),m=mean(p),av=p.evals.filter(e=>e.type!=='ind'),iv=p.evals.filter(e=>e.type==='ind'),ma=meanOf(av),mi=meanOf(iv);
+ return `<h2>관능평가 <small class="mut">${esc(p.name)}</small></h2>
+ <div class="card"><h3>항목별 평균 · 통합 ${m.n}명 · 5점 만점</h3>${m.n?bars(SENS.map(([k,l])=>[l,m.s[k]])):'<div class="empty">아직 입력된 평가가 없습니다.</div>'}
+ ${m.n?`<div class="tw"><table><tr><th>항목</th><th>평균 입력분<br>(${ma.n}명)</th><th>개인별 입력분<br>(${iv.length}명)</th><th>통합<br>평균</th><th>개인별<br>편차</th></tr>${SENS.map(([k,l])=>`<tr><td>${l}</td><td>${f(ma.s[k],2)}</td><td>${f(mi.s[k],2)}</td><td><b>${f(m.s[k],2)}</b></td><td>${f(sdOf(iv,k),2)}</td></tr>`).join('')}</table></div><p class="mut">통합 평균은 평균 입력분과 개인별 입력분을 인원 수로 가중해 계산합니다. 개인별 편차(표본 표준편차)는 개인별 점수가 2명 이상일 때만 계산되며, 입력되지 않은 값은 "—"입니다.</p>`:''}</div>
+ <div class="card"><div class="between"><h3>평가 입력</h3><span class="row" style="margin:0"><button class="btn pri" onclick="editInd()">+ 개인별 점수</button><button class="btn" onclick="editEval()">+ 평균 점수(집계)</button></span></div>
+ <b>평균 점수 입력분 <span class="tag n">집계</span></b>${av.map(e=>`<div class="ing"><div><b>${esc(e.label)}</b> <span class="tag n">${e.n}명 · 평균</span><div class="mut">${SENS.map(([k,l])=>l+' '+f(e.s[k])).join(' / ')}</div></div><button class="btn sm" onclick="editEval('${e.id}')">수정</button></div>`).join('')||'<div class="mut" style="margin:6px 0">없음</div>'}
+ <div class="sec"><b>개인별 점수 <span class="tag m">${iv.length}명</span></b>${iv.length?`<div class="tw"><table><tr><th>평가자</th>${SENS.map(([k,l])=>`<th>${l.replace('구매 의향','구매')}</th>`).join('')}<th></th></tr>${iv.map(e=>`<tr><td>${esc(e.label)}</td>${SENS.map(([k])=>`<td>${f(e.s[k])}</td>`).join('')}<td><button class="btn sm" onclick="editInd('${e.id}')">수정</button></td></tr>`).join('')}</table></div>`:'<div class="mut" style="margin:6px 0">없음 — [+ 개인별 점수]로 응답자별 점수를 입력하세요.</div>'}</div></div>
+ <div class="card"><h3>개선이 필요한 항목</h3><p class="mut">항목마다 "좋은 방향"과 기준점을 직접 정하면 입력된 평균과 비교해 정리합니다. 기준을 입력하기 전에는 임의로 판단하지 않습니다.</p>${cfgHTML()}<div id="impr">${impHTML(p)}</div></div>`}
+/* 1·2차 비교 분석: 완성 수량·완제품 중량 분리, 개선율, 원인 분해, AI 비교 */
+const rate=(a,b,s)=>a==null||b==null||a===0?null:s*(b-a)/a*100;
+const ulh=x=>x&&x.length?'<ul>'+x.map(y=>`<li>${esc(y)}</li>`).join('')+'</ul>':'<div class="mut">—</div>';
+function pinfo(p){const c=calc(p),u=+p.units>0?+p.units:null,fw=+p.fw>0?+p.fw:null;
+ const mk=(den,mul)=>Object.fromEntries(NUT.map(([k])=>[k,c.w&&den&&!c.t[k].m?c.t[k].v*mul/den:null]));
+ return{c,u,fw,total:mk(1,1),per100:mk(c.w,100),unit:mk(u,1),fin:mk(fw,100),unitW:u&&fw?fw/u:null}}
+function setU(k,v){const p=cur();p[k]=num(v)>0?num(v):null;save();unitRes(p)}
+function unitRes(p){const e=$('#unitres');if(!e)return;const x=pinfo(p);
+ if(!x.c.w){e.innerHTML='<div class="empty">배합량을 입력하면 표시됩니다.</div>';return}
+ if(!x.u){e.innerHTML='<div class="empty">완성 수량을 입력하면 1개당 영양성분(추정치)을 계산합니다.</div>';return}
+ e.innerHTML=`<div class="mut">투입 합계 ${f(x.c.w,1)} g · 완성 ${x.u}개${x.fw?` · 완제품 총중량 ${f(x.fw,1)} g (입력값) · 1개 평균 ${f(x.unitW,2)} g (계산)`:''}</div><table><tr><th>성분</th><th>1개당<br>(추정치)</th>${x.fw?'<th>100g당<br>(완제품 중량)</th>':''}</tr>${NUT.map(([k,l,u])=>`<tr><td>${l} <small class="mut">${u}</small></td><td><b>${f(x.unit[k],1)}</b></td>${x.fw?`<td>${f(x.fin[k],1)}</td>`:''}</tr>`).join('')}</table><p class="mut">1개당 = 원재료 표시값 기준 영양성분 총량 ÷ 완성 수량.${x.fw?'':' 완제품 총중량을 입력하면 완제품 중량 기준 100g당 값도 계산합니다.'}</p>`}
+function cause(A,B,k){const la=localAn(A),lb=localAn(B);if(!la.c.w||!lb.c.w)return{none:true,rows:[],bad:[]};const M={};
+ const add=(L,s)=>L.rows.forEach(({i,g})=>{const m=M[i.id]||(M[i.id]={n:i.name,sa:0,sb:0,ca:0,cb:0,bad:i[k]==null});m['s'+s]=g/L.c.w*100;m['c'+s]=i[k]==null?null:g/L.c.w*i[k]});
+ add(la,'a');add(lb,'b');const rows=Object.values(M).map(r=>({...r,d:r.bad?null:r.cb-r.ca})),bad=rows.filter(r=>r.bad).map(r=>r.n);
+ rows.sort((x,y)=>Math.abs(y.d||0)-Math.abs(x.d||0));const sm=q=>bad.length?null:rows.reduce((a,r)=>a+r[q],0);
+ return{rows,bad,ca:sm('ca'),cb:sm('cb'),dsum:sm('d')}}
+function cmpReady(A,B,ia,ib){const m=[];[[A,ia],[B,ib]].forEach(([p,x])=>{if(!x.c.w)m.push(`${p.name}: 배합량 미입력`);else['sugar','protein'].forEach(k=>{if(x.per100[k]==null)m.push(`${p.name}: ${NMF[k]} 산출 불가 (미입력 원재료 값)`)})});return m}
+function cmpData(A,B,ia,ib){const rc=(p,x)=>({name:p.name,round:p.round,completedUnits:x.u,finishedTotalWeightG:x.fw,totalMixWeightG:x.c.w,avgUnitWeightG:x.unitW,includesEstimatedIngredientData:x.c.est,recipe:localAn(p).rows.map(({i,g})=>({name:i.name,grams:g,sharePct:+(g/x.c.w*100).toFixed(2),dataBasis:i.basis})),totalNutrition:x.total,per100gMix:x.per100,perUnit:x.unit,per100gFinishedWeight:x.fin,measuredPer100gFinishedProduct:p.measured,sensory:mean(p)});
+ const cz=k=>{const c=cause(A,B,k);return c.none?null:{ingredientsMissingValue:c.bad,rows:c.rows.map(r=>({ingredient:r.n,shareAPct:+r.sa.toFixed(2),shareBPct:+r.sb.toFixed(2),contributionChangeGPer100gMix:r.d}))}};
+ return{A:rc(A,ia),B:rc(B,ib),rates:{sugarReductionPct:{per100gMix:rate(ia.per100.sugar,ib.per100.sugar,-1),perUnit:rate(ia.unit.sugar,ib.unit.sugar,-1)},proteinIncreasePct:{per100gMix:rate(ia.per100.protein,ib.per100.protein,1),perUnit:rate(ia.unit.protein,ib.unit.protein,1)}},causeSugar:cz('sugar'),causeProtein:cz('protein'),sensoryCriteria:S.sensCfg||{},targets:S.targets}}
+const cmpPrompt=d=>`당신은 식품 R&D 보조 분석가입니다. 건강 지향형 초콜릿 디저트 시제품 A(이전)와 B(이후)를 비교 분석하세요. 한국어로 답하세요.\n규칙:\n1. 제공된 데이터의 수치만 인용하세요. 새로운 영양 수치·예상값·예상 점수를 만들지 마세요. 모든 영양값은 앱이 계산한 값이며 null은 미입력 또는 산출 불가입니다.\n2. 총 배합량(투입 합계)과 완제품 중량, 100g당(배합 기준)과 1개당 값을 혼동하지 말고 수치마다 기준을 밝히세요.\n3. 당류(제품 표시값)와 당알코올은 별개입니다. 당알코올을 당류에 합산하거나 당류 감소의 근거로 해석하지 마세요.\n4. 원인 해석은 causeSugar/causeProtein의 원재료별 기여 변화와 배합 비율 변화에 근거하고 evidence에 근거 수치를 적으세요. 데이터로 설명되지 않는 것은 단정하지 말고 limits나 needs에 쓰세요.\n5. 개선점·추가 연구 방향·다음 시제품 아이디어는 검증 전 가설입니다. 수치 목표나 예상값 없이 정성적으로 쓰세요.\n6. 정보가 부족하면 needs에 추가 입력을 요청하세요.\nJSON 하나만 출력(설명·코드블록 금지):\n{"summary":"","improvements":[{"point":"","evidence":""}],"causes":[{"item":"","explanation":"","evidence":""}],"limits":[],"research":[{"topic":"","why":"","how":""}],"nextHypotheses":[{"idea":"","rationale":""}],"needs":[]}\n\n데이터:\n${JSON.stringify(d)}`;
+function parseCmp(t){const s=t.indexOf('{'),e=t.lastIndexOf('}');if(s<0||e<s)throw new Error('AI 응답을 해석하지 못했습니다. 다시 실행해 주세요.');const j=JSON.parse(t.slice(s,e+1)),L=v=>Array.isArray(v)?v.slice(0,8):[],S_=v=>String(v==null?'':v);
+ return{summary:S_(j.summary),imp:L(j.improvements).map(x=>({point:S_(x.point),evidence:S_(x.evidence)})),causes:L(j.causes).map(x=>({item:S_(x.item),explanation:S_(x.explanation),evidence:S_(x.evidence)})),limits:L(j.limits).map(S_),research:L(j.research).map(x=>({topic:S_(x.topic),why:S_(x.why),how:S_(x.how)})),next:L(j.nextHypotheses).map(x=>({idea:S_(x.idea),rationale:S_(x.rationale)})),needs:L(j.needs).map(S_)}}
+async function callAI(pr){const sm=typeof claude==='undefined'?null:await claude.use('sample');if(!sm)throw new Error('이 환경에서는 AI 기능을 사용할 수 없습니다. 계산 결과는 그대로 사용할 수 있습니다.');return (await sm(pr,{modelTier:'complex',cache:false})).text}
+async function runCmp(){const A=S.protos.find(p=>p.id===ui.a),B=S.protos.find(p=>p.id===ui.b),ia=pinfo(A),ib=pinfo(B);if(cmpReady(A,B,ia,ib).length)return;
+ const r={id:uid(),at:new Date().toISOString(),aid:A.id,bid:B.id,an:A.name,bn:B.name,ai:null,err:null};(S.cmpRuns||(S.cmpRuns=[])).unshift(r);ui.rid=r.id;ui.busy=true;save();render();
+ try{r.ai=parseCmp(await callAI(cmpPrompt(cmpData(A,B,ia,ib))))}catch(e){r.err=e&&e.code==='not_granted'?'AI 사용 권한이 허용되지 않았습니다.':(e&&e.message)||'AI 분석에 실패했습니다.'}
+ ui.busy=false;save();render()}
+function cmpRunHTML(r){const a=r.ai,bx=(t,x)=>`<b>${t}</b>${x}`;return `<div class="between"><b>${esc(r.an)} → ${esc(r.bn)}</b><span class="tag e">AI 제안 · 미검증 가설</span></div><div class="mut">${new Date(r.at).toLocaleString('ko-KR')}</div>${r.err?`<div class="box w">${esc(r.err)}</div>`:''}${!a&&!r.err?'<div class="mut">AI가 분석 중입니다…</div>':''}${a?`<p>${esc(a.summary)}</p>${bx('개선점',a.imp.length?'<ul>'+a.imp.map(x=>`<li>${esc(x.point)}<div class="mut">근거: ${esc(x.evidence)}</div></li>`).join('')+'</ul>':'<div class="mut">—</div>')}${bx('원인 해석',a.causes.length?'<ul>'+a.causes.map(x=>`<li><b>${esc(x.item)}</b> — ${esc(x.explanation)}<div class="mut">근거: ${esc(x.evidence)}</div></li>`).join('')+'</ul>':'<div class="mut">—</div>')}${bx('해석의 한계',ulh(a.limits))}${bx('추가 연구 방향',a.research.length?'<ul>'+a.research.map(x=>`<li><b>${esc(x.topic)}</b> — ${esc(x.why)}<div class="mut">방법: ${esc(x.how)}</div></li>`).join('')+'</ul>':'<div class="mut">—</div>')}${bx('다음 시제품 가설',a.next.length?'<ul>'+a.next.map(x=>`<li>${esc(x.idea)}<div class="mut">${esc(x.rationale)}</div></li>`).join('')+'</ul>':'<div class="mut">—</div>')}${a.needs.length?`<div class="box w"><b>AI가 요청한 추가 입력</b>${ulh(a.needs)}</div>`:''}`:''}`}
+function vCmp(){if(S.protos.length<2)return `<h2>1·2차 비교 분석</h2><div class="card empty">비교하려면 시제품이 2개 이상 필요합니다.<br>대시보드에서 2차 시제품을 등록하세요.<div class="row" style="justify-content:center"><button class="btn pri" onclick="addProto()">+ 시제품 등록</button></div></div>`;
+ if(!S.protos.find(p=>p.id===ui.a))ui.a=S.protos[0].id;if(!S.protos.find(p=>p.id===ui.b)||ui.b===ui.a)ui.b=(S.protos.find(p=>p.id!==ui.a)||S.protos[1]).id;
+ const A=S.protos.find(p=>p.id===ui.a),B=S.protos.find(p=>p.id===ui.b),ia=pinfo(A),ib=pinfo(B),bs=ui.bs||'per100',cz=ui.cz||'sugar',X=ia[bs],Y=ib[bs],ma=mean(A),mb=mean(B);
+ const opts=sel=>S.protos.map(p=>`<option value="${p.id}" ${p.id===sel?'selected':''}>${esc(p.name)}</option>`).join('');
+ const BS=[['total','총량 (배합 전체)'],['per100','100g당 (총 배합량 기준)'],['unit','1개당'],['fin','100g당 (완제품 중량 기준)']];
+ const nutRows=NUT.map(([k,l,u])=>`<tr><td>${l} <small class="mut">${u}</small></td><td>${f(X[k],1)}</td><td>${f(Y[k],1)}</td><td>${dif(X[k],Y[k],1)}</td><td>${X[k]==null||Y[k]==null||!X[k]?'—':dif(0,(Y[k]-X[k])/X[k]*100,1)+'%'}</td></tr>`).join('');
+ const rc=(k,s,b)=>{const a=ia[b][k],c=ib[b][k],r=rate(a,c,s);return `<td>${r==null?'산출 불가':r.toFixed(1)+'%'}<div class="mut">${f(a,1)}→${f(c,1)}</div></td>`};
+ const meaK=NUT.filter(([k])=>A.measured[k]!=null||B.measured[k]!=null);
+ const g7=['carb','sugar','polyol','protein','fat','satfat','fiber'],mx=Math.max(1,...g7.flatMap(k=>[X[k],Y[k]]).filter(v=>v!=null));
+ const cs=cause(A,B,cz),top=cs.rows.filter(r=>r.d!=null&&Math.abs(r.d)>1e-9).slice(0,3);
+ const rd=cmpReady(A,B,ia,ib),runs=(S.cmpRuns||[]).filter(r=>r.aid===A.id&&r.bid===B.id),cr=runs.find(r=>r.id===ui.rid)||runs[0];
+ return `<h2>1·2차 비교 분석</h2>
+ <div class="card"><div class="fg"><label>기준 (A)<select onchange="ui.a=this.value;render()">${opts(ui.a)}</select></label><label>비교 (B)<select onchange="ui.b=this.value;render()">${opts(ui.b)}</select></label></div></div>
+ <div class="card"><h3>배합 규모 · 수량 (별도 관리)</h3><div class="tw"><table><tr><th>항목</th><th>A</th><th>B</th></tr><tr><td>총 배합량 (투입 합계, g)</td><td>${f(ia.c.w,1)}</td><td>${f(ib.c.w,1)}</td></tr><tr><td>완성 수량 (개)</td><td>${f(ia.u,0)}</td><td>${f(ib.u,0)}</td></tr><tr><td>완제품 총중량 (g, 입력값)</td><td>${f(ia.fw,1)}</td><td>${f(ib.fw,1)}</td></tr><tr><td>1개 평균 중량 (g, 계산)</td><td>${f(ia.unitW,2)}</td><td>${f(ib.unitW,2)}</td></tr></table></div><p class="mut">총 배합량과 완제품 중량은 다른 값이며, 미입력 값은 추정하지 않고 "—"로 둡니다. 수량·중량은 [배합·영양] 탭이나 시제품 수정에서 입력합니다.</p></div>
+ <div class="card"><div class="between"><h3 style="margin:0">영양성분 추정치 비교</h3><select style="width:auto" onchange="ui.bs=this.value;render()">${BS.map(([v,l])=>`<option value="${v}" ${v===bs?'selected':''}>${l}</option>`).join('')}</select></div><div class="mut" style="margin:6px 0">A: ${esc(A.name)} ${badge(ia.c)}<br>B: ${esc(B.name)} ${badge(ib.c)}</div><div class="tw"><table><tr><th>성분</th><th>A</th><th>B</th><th>변화</th><th>변화율</th></tr>${nutRows}</table></div><p class="mut">영양정보가 없는 원재료가 있는 성분은 "—"입니다(0으로 처리하지 않음). 당류(제품 표시값)와 당알코올은 별개 항목이며 합산하지 않습니다.${bs==='fin'&&!(ia.fw&&ib.fw)?' 완제품 총중량이 없는 시제품은 이 기준을 계산할 수 없습니다.':''}${bs==='unit'&&!(ia.u&&ib.u)?' 완성 수량이 없는 시제품은 1개당 값을 계산할 수 없습니다.':''}</p></div>
+ <div class="card"><h3>당류 감소율 · 단백질 증가율</h3><div class="tw"><table><tr><th>지표</th><th>100g당<br>(배합)</th><th>1개당</th><th>100g당<br>(완제품)</th></tr><tr><td>당류 감소율</td>${rc('sugar',-1,'per100')}${rc('sugar',-1,'unit')}${rc('sugar',-1,'fin')}</tr><tr><td>단백질 증가율</td>${rc('protein',1,'per100')}${rc('protein',1,'unit')}${rc('protein',1,'fin')}</tr></table></div><p class="mut">당류 감소율 = (A−B)÷A×100, 단백질 증가율 = (B−A)÷A×100 (각 칸 아래는 A→B, g). 추정치 기준이며 1개당 값은 1개 중량이 다르면 100g당 값과 달라질 수 있습니다.${ia.unitW&&ib.unitW&&Math.abs(ib.unitW/ia.unitW-1)>0.1?` ⚠ 1개 평균 중량이 A ${f(ia.unitW,2)} g, B ${f(ib.unitW,2)} g로 달라 1개당 값은 직접 비교하기 어렵습니다. 100g당 기준을 함께 확인하세요.`:''}</p>${meaK.length?`<b>완제품 실측값 (입력된 항목만, 추정치와 별도)</b><div class="tw"><table><tr><th>성분(100g당)</th><th>A</th><th>B</th><th>변화</th></tr>${meaK.map(([k,l])=>`<tr><td>${l}</td><td>${f(A.measured[k],1)}</td><td>${f(B.measured[k],1)}</td><td>${dif(A.measured[k],B.measured[k],1)}</td></tr>`).join('')}</table></div>${A.measured.sugar!=null&&B.measured.sugar!=null?`<div class="mut">실측 당류 감소율: ${rate(A.measured.sugar,B.measured.sugar,-1)==null?'산출 불가':rate(A.measured.sugar,B.measured.sugar,-1).toFixed(1)+'%'}</div>`:''}`:''}</div>
+ <div class="card"><h3>그래프 — ${BS.find(x=>x[0]===bs)[1]} (g)</h3><div class="mut">진한 막대 A · 청록 막대 B</div>${bars(g7.map(k=>[NMF[k],X[k],Y[k]]),mx)}<div class="mut">열량 ${f(X.kcal,0)} → ${f(Y.kcal,0)} kcal · 나트륨 ${f(X.sodium,0)} → ${f(Y.sodium,0)} mg (단위가 달라 막대에서 제외)</div></div>
+ <div class="card"><div class="between"><h3 style="margin:0">원재료 변경에 따른 개선 원인 (계산)</h3><select style="width:auto" onchange="ui.cz=this.value;render()">${['sugar','protein','kcal','carb','fat'].map(k=>`<option value="${k}" ${k===cz?'selected':''}>${NMF[k]}</option>`).join('')}</select></div>
+ ${cs.none?'<div class="empty">두 시제품의 배합량을 입력하면 표시됩니다.</div>':cs.bad.length?`<div class="box w">원재료의 ${NMF[cz]} 값이 미입력이라 원인을 계산할 수 없습니다: ${esc(cs.bad.join(', '))}</div>`:`<div class="tw"><table><tr><th>원재료</th><th>배합 비율 %<br>A→B</th><th>${NMF[cz]} 기여 변화<br>(g/100g 배합)</th></tr>${cs.rows.map(r=>`<tr><td>${esc(r.n)}${!r.sa?' <span class="tag m">신규</span>':!r.sb?' <span class="tag n">제외</span>':''}</td><td>${f(r.sa,1)} → ${f(r.sb,1)}</td><td><b>${dif(0,r.d,2)}</b></td></tr>`).join('')}<tr><td><b>합계</b></td><td></td><td><b>${f(cs.ca,2)} → ${f(cs.cb,2)} (${dif(cs.ca,cb_(cs),2)})</b></td></tr></table></div><p>${NMF[cz]} 100g당 변화 ${dif(cs.ca,cs.cb,2)} g 중 큰 기여: ${top.map(r=>`${esc(r.n)} ${dif(0,r.d,2)}`).join(', ')||'변화 없음'}</p><p class="mut">기여 = 투입량 ÷ 총 배합량 × 원재료 ${NMF[cz]} 표시값. 원재료별 기여 변화의 합이 100g당 전체 변화와 같습니다. 배합에 없는 원재료의 기여는 0입니다.</p>`}</div>
+ <div class="card" id="cs"><h3>관능평가 비교 · 5점 만점</h3><div class="mut">A ${comp(A)} / B ${comp(B)}</div>${!ma.n||!mb.n?'<div class="box w">평가 데이터가 없는 시제품이 있어 비교할 수 없는 항목은 "—"로 표시됩니다.</div>':''}${bars(SENS.map(([k,l])=>[l,ma.s[k],mb.s[k]]))}<div class="tw"><table><tr><th>항목</th><th>A</th><th>B</th><th>B−A</th></tr>${SENS.map(([k,l])=>`<tr><td>${l}</td><td>${f(ma.s[k],2)}</td><td>${f(mb.s[k],2)}</td><td>${dif(ma.s[k],mb.s[k])}</td></tr>`).join('')}</table></div></div>
+ <div class="card"><h3>AI 비교 분석</h3><p class="mut">위 계산 결과를 근거로 AI가 개선점, 원인 해석, 추가 연구 방향을 제안합니다. AI 문장은 계산값이 아니며 검증 전 가설입니다. 실행하면 비교 데이터가 AI에 전송됩니다.</p>${rd.length?`<div class="box w"><b>추가 입력이 필요합니다</b>${ulh(rd)}</div>`:''}<button class="btn pri" ${rd.length||ui.busy?'disabled':''} onclick="runCmp()">${ui.busy?'분석 중…':'AI 비교 분석 실행'}</button>${cr?`<div class="sec">${cmpRunHTML(cr)}</div>`:''}${runs.length>1?`<div class="sec"><b>저장된 실행 ${runs.length}건</b>${runs.map(r=>`<div class="ing"><span class="mut">${new Date(r.at).toLocaleString('ko-KR')}${r.ai?'':' (AI 결과 없음)'}</span><button class="btn sm" onclick="ui.rid='${r.id}';render()">보기</button></div>`).join('')}</div>`:''}</div>`}
+const cb_=c=>c.cb;
+/* 렌더 */
+function render(){const p=cur();ui.pid=p.id;
+ $('#psel').innerHTML=S.protos.map(x=>`<option value="${x.id}" ${x.id===p.id?'selected':''}>${esc(x.name)}</option>`).join('');
+ $('#nav').innerHTML=TABS.map(([k,l])=>`<button class="${ui.tab===k?'on':''}" onclick="ui.tab='${k}';render();scrollTo(0,0)">${l}</button>`).join('');
+ $('#main').innerHTML=(ui.nosave?'<div class="box w">이 브라우저에서는 저장이 차단되어 새로고침하면 데이터가 사라집니다. 대시보드의 [내보내기]로 백업하세요.</div>':'')+{dash:vDash,recipe:vRecipe,ings:vIngs,sens:vSens,cmp:vCmp,ai:vAI}[ui.tab]();
+ if(ui.tab==='recipe')upd()}
+$('#psel').onchange=e=>{ui.pid=e.target.value;render()};
+/* AI 분석 확장용 진입점: 입력 데이터만 구조화해 반환 (추정/실측 구분 포함) */
+window.CHOCO={get data(){return S},analysisPayload(){return S.protos.map(p=>{const c=calc(p);return{id:p.id,name:p.name,round:p.round,recipe:p.recipe,nutritionPer100g:Object.fromEntries(NUT.map(([k])=>[k,per(c,k)])),nutritionSource:c.w?(c.est?'estimated_included':'calculated_from_measured_ingredients'):'none',measuredPer100g:p.measured,sensory:mean(p)}})}};
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,914 @@
+{
+ "tool": "choco-recog-lab",
+ "version": "1.1",
+ "exportedAt": "2026-12-24T01:55:05.979Z",
+ "note": "real=true 사례만 검증 성과로 집계. 사진 원본은 포함하지 않음.",
+ "settings": {
+  "confidence_threshold": 0.7,
+  "tiers": [
+   "default"
+  ]
+ },
+ "counts": {
+  "real": 1,
+  "real_done": 1,
+  "test_only": 7
+ },
+ "summary": {
+  "raw": {
+   "category": {
+    "correct": 0,
+    "wrong": 0,
+    "miss": 0,
+    "unk": 0,
+    "unsupported": 0,
+    "na": 1,
+    "confWrong": 0
+   },
+   "brand": {
+    "correct": 0,
+    "wrong": 0,
+    "miss": 0,
+    "unk": 1,
+    "unsupported": 0,
+    "na": 0,
+    "confWrong": 0
+   },
+   "product": {
+    "correct": 0,
+    "wrong": 0,
+    "miss": 0,
+    "unk": 1,
+    "unsupported": 0,
+    "na": 0,
+    "confWrong": 0
+   },
+   "barcode": {
+    "correct": 0,
+    "wrong": 0,
+    "miss": 0,
+    "unk": 1,
+    "unsupported": 0,
+    "na": 0,
+    "confWrong": 0
+   },
+   "label_kcal": {
+    "correct": 0,
+    "wrong": 0,
+    "miss": 0,
+    "unk": 1,
+    "unsupported": 0,
+    "na": 0,
+    "confWrong": 0
+   },
+   "label_carb_g": {
+    "correct": 0,
+    "wrong": 0,
+    "miss": 0,
+    "unk": 1,
+    "unsupported": 0,
+    "na": 0,
+    "confWrong": 0
+   },
+   "label_sugar_g": {
+    "correct": 0,
+    "wrong": 0,
+    "miss": 0,
+    "unk": 1,
+    "unsupported": 0,
+    "na": 0,
+    "confWrong": 0
+   },
+   "label_protein_g": {
+    "correct": 0,
+    "wrong": 0,
+    "miss": 0,
+    "unk": 1,
+    "unsupported": 0,
+    "na": 0,
+    "confWrong": 0
+   },
+   "label_fat_g": {
+    "correct": 0,
+    "wrong": 0,
+    "miss": 0,
+    "unk": 1,
+    "unsupported": 0,
+    "na": 0,
+    "confWrong": 0
+   },
+   "label_sodium_mg": {
+    "correct": 0,
+    "wrong": 0,
+    "miss": 0,
+    "unk": 1,
+    "unsupported": 0,
+    "na": 0,
+    "confWrong": 0
+   }
+  },
+  "policy_applied": {
+   "category": {
+    "correct": 0,
+    "wrong": 0,
+    "miss": 0,
+    "unk": 0,
+    "unsupported": 0,
+    "na": 1,
+    "confWrong": 0
+   },
+   "brand": {
+    "correct": 0,
+    "wrong": 0,
+    "miss": 0,
+    "unk": 1,
+    "unsupported": 0,
+    "na": 0,
+    "confWrong": 0
+   },
+   "product": {
+    "correct": 0,
+    "wrong": 0,
+    "miss": 0,
+    "unk": 1,
+    "unsupported": 0,
+    "na": 0,
+    "confWrong": 0
+   },
+   "barcode": {
+    "correct": 0,
+    "wrong": 0,
+    "miss": 0,
+    "unk": 1,
+    "unsupported": 0,
+    "na": 0,
+    "confWrong": 0
+   },
+   "label_kcal": {
+    "correct": 0,
+    "wrong": 0,
+    "miss": 0,
+    "unk": 1,
+    "unsupported": 0,
+    "na": 0,
+    "confWrong": 0
+   },
+   "label_carb_g": {
+    "correct": 0,
+    "wrong": 0,
+    "miss": 0,
+    "unk": 1,
+    "unsupported": 0,
+    "na": 0,
+    "confWrong": 0
+   },
+   "label_sugar_g": {
+    "correct": 0,
+    "wrong": 0,
+    "miss": 0,
+    "unk": 1,
+    "unsupported": 0,
+    "na": 0,
+    "confWrong": 0
+   },
+   "label_protein_g": {
+    "correct": 0,
+    "wrong": 0,
+    "miss": 0,
+    "unk": 1,
+    "unsupported": 0,
+    "na": 0,
+    "confWrong": 0
+   },
+   "label_fat_g": {
+    "correct": 0,
+    "wrong": 0,
+    "miss": 0,
+    "unk": 1,
+    "unsupported": 0,
+    "na": 0,
+    "confWrong": 0
+   },
+   "label_sodium_mg": {
+    "correct": 0,
+    "wrong": 0,
+    "miss": 0,
+    "unk": 1,
+    "unsupported": 0,
+    "na": 0,
+    "confWrong": 0
+   }
+  }
+ },
+ "cases": [
+  {
+   "id": "1798077222957-9hv2x",
+   "file": "IMG_8402.jpeg",
+   "real": true,
+   "tag": "포장 앞면",
+   "truth": {
+    "category": "",
+    "brand": "",
+    "product": "",
+    "barcode": "",
+    "label_kcal": "",
+    "label_carb_g": "",
+    "label_sugar_g": "",
+    "label_protein_g": "",
+    "label_fat_g": "",
+    "label_sodium_mg": "",
+    "label_basis": ""
+   },
+   "visible": {
+    "brand": true,
+    "product": true,
+    "barcode": true,
+    "label": true
+   },
+   "ai": {
+    "category": {
+     "value": "choco_ball",
+     "confidence": 0.9
+    },
+    "count": {
+     "value": null,
+     "confidence": 0.3
+    },
+    "brand": {
+     "value": null,
+     "confidence": 0
+    },
+    "product": {
+     "value": null,
+     "confidence": 0
+    },
+    "weight_text": {
+     "value": null,
+     "confidence": 0
+    },
+    "barcode": {
+     "value": null,
+     "confidence": 0
+    },
+    "package_text": {
+     "value": null,
+     "confidence": 0
+    },
+    "label_kcal": {
+     "value": null,
+     "confidence": 0
+    },
+    "label_carb_g": {
+     "value": null,
+     "confidence": 0
+    },
+    "label_sugar_g": {
+     "value": null,
+     "confidence": 0
+    },
+    "label_protein_g": {
+     "value": null,
+     "confidence": 0
+    },
+    "label_fat_g": {
+     "value": null,
+     "confidence": 0
+    },
+    "label_sodium_mg": {
+     "value": null,
+     "confidence": 0
+    },
+    "label_basis": {
+     "value": null,
+     "confidence": 0
+    }
+   },
+   "discarded_keys": [],
+   "ms": 3014,
+   "tier": "default",
+   "error": null,
+   "at": "2026-12-24T01:53:42.957Z",
+   "verdict": {
+    "category": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "brand": {
+     "raw": "unk",
+     "policy": "unk"
+    },
+    "product": {
+     "raw": "unk",
+     "policy": "unk"
+    },
+    "barcode": {
+     "raw": "unk",
+     "policy": "unk"
+    },
+    "label_kcal": {
+     "raw": "unk",
+     "policy": "unk"
+    },
+    "label_carb_g": {
+     "raw": "unk",
+     "policy": "unk"
+    },
+    "label_sugar_g": {
+     "raw": "unk",
+     "policy": "unk"
+    },
+    "label_protein_g": {
+     "raw": "unk",
+     "policy": "unk"
+    },
+    "label_fat_g": {
+     "raw": "unk",
+     "policy": "unk"
+    },
+    "label_sodium_mg": {
+     "raw": "unk",
+     "policy": "unk"
+    }
+   },
+   "db_top3": null
+  },
+  {
+   "id": "1798077223443-zm7n3",
+   "file": "IMG_8373.jpeg",
+   "real": false,
+   "tag": "포장 앞면",
+   "truth": {
+    "category": "",
+    "brand": "",
+    "product": "",
+    "barcode": "",
+    "label_kcal": "",
+    "label_carb_g": "",
+    "label_sugar_g": "",
+    "label_protein_g": "",
+    "label_fat_g": "",
+    "label_sodium_mg": "",
+    "label_basis": ""
+   },
+   "visible": {
+    "brand": false,
+    "product": false,
+    "barcode": false,
+    "label": false
+   },
+   "ai": {
+    "category": {
+     "value": "none",
+     "confidence": 0.9
+    },
+    "count": {
+     "value": null,
+     "confidence": 0.9
+    },
+    "brand": {
+     "value": null,
+     "confidence": 0.8
+    },
+    "product": {
+     "value": null,
+     "confidence": 0.85
+    },
+    "weight_text": {
+     "value": null,
+     "confidence": 0.95
+    },
+    "barcode": {
+     "value": null,
+     "confidence": 0.98
+    },
+    "package_text": {
+     "value": [
+      "BUR",
+      "KI"
+     ],
+     "confidence": 0.3
+    },
+    "label_kcal": {
+     "value": null,
+     "confidence": 0.98
+    },
+    "label_carb_g": {
+     "value": null,
+     "confidence": 0.98
+    },
+    "label_sugar_g": {
+     "value": null,
+     "confidence": 0.98
+    },
+    "label_protein_g": {
+     "value": null,
+     "confidence": 0.98
+    },
+    "label_fat_g": {
+     "value": null,
+     "confidence": 0.98
+    },
+    "label_sodium_mg": {
+     "value": null,
+     "confidence": 0.98
+    },
+    "label_basis": {
+     "value": null,
+     "confidence": 0.98
+    }
+   },
+   "discarded_keys": [],
+   "ms": 3746,
+   "tier": "default",
+   "error": null,
+   "at": "2026-12-24T01:53:43.443Z",
+   "verdict": {
+    "category": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "brand": {
+     "raw": "unk",
+     "policy": "unk"
+    },
+    "product": {
+     "raw": "unk",
+     "policy": "unk"
+    },
+    "barcode": {
+     "raw": "unk",
+     "policy": "unk"
+    },
+    "label_kcal": {
+     "raw": "unk",
+     "policy": "unk"
+    },
+    "label_carb_g": {
+     "raw": "unk",
+     "policy": "unk"
+    },
+    "label_sugar_g": {
+     "raw": "unk",
+     "policy": "unk"
+    },
+    "label_protein_g": {
+     "raw": "unk",
+     "policy": "unk"
+    },
+    "label_fat_g": {
+     "raw": "unk",
+     "policy": "unk"
+    },
+    "label_sodium_mg": {
+     "raw": "unk",
+     "policy": "unk"
+    }
+   },
+   "db_top3": null
+  },
+  {
+   "id": "1798077223529-l7xyx",
+   "file": "80DD432C-AAB4-4AA1-886E-35952B231085.jpeg",
+   "real": false,
+   "tag": "포장 앞면",
+   "truth": {
+    "category": "",
+    "brand": "",
+    "product": "",
+    "barcode": "",
+    "label_kcal": "",
+    "label_carb_g": "",
+    "label_sugar_g": "",
+    "label_protein_g": "",
+    "label_fat_g": "",
+    "label_sodium_mg": "",
+    "label_basis": ""
+   },
+   "visible": {
+    "brand": false,
+    "product": false,
+    "barcode": false,
+    "label": false
+   },
+   "ai": null,
+   "discarded_keys": [],
+   "ms": null,
+   "tier": null,
+   "error": null,
+   "at": "2026-12-24T01:53:43.529Z",
+   "verdict": {
+    "category": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "brand": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "product": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "barcode": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_kcal": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_carb_g": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_sugar_g": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_protein_g": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_fat_g": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_sodium_mg": {
+     "raw": "na",
+     "policy": "na"
+    }
+   },
+   "db_top3": null
+  },
+  {
+   "id": "1798077223743-de3kj",
+   "file": "IMG_8390.jpeg",
+   "real": false,
+   "tag": "포장 앞면",
+   "truth": {
+    "category": "",
+    "brand": "",
+    "product": "",
+    "barcode": "",
+    "label_kcal": "",
+    "label_carb_g": "",
+    "label_sugar_g": "",
+    "label_protein_g": "",
+    "label_fat_g": "",
+    "label_sodium_mg": "",
+    "label_basis": ""
+   },
+   "visible": {
+    "brand": false,
+    "product": false,
+    "barcode": false,
+    "label": false
+   },
+   "ai": null,
+   "discarded_keys": [],
+   "ms": null,
+   "tier": null,
+   "error": null,
+   "at": "2026-12-24T01:53:43.743Z",
+   "verdict": {
+    "category": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "brand": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "product": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "barcode": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_kcal": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_carb_g": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_sugar_g": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_protein_g": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_fat_g": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_sodium_mg": {
+     "raw": "na",
+     "policy": "na"
+    }
+   },
+   "db_top3": null
+  },
+  {
+   "id": "1798077223944-zdhrx",
+   "file": "IMG_8389.jpeg",
+   "real": false,
+   "tag": "포장 앞면",
+   "truth": {
+    "category": "",
+    "brand": "",
+    "product": "",
+    "barcode": "",
+    "label_kcal": "",
+    "label_carb_g": "",
+    "label_sugar_g": "",
+    "label_protein_g": "",
+    "label_fat_g": "",
+    "label_sodium_mg": "",
+    "label_basis": ""
+   },
+   "visible": {
+    "brand": false,
+    "product": false,
+    "barcode": false,
+    "label": false
+   },
+   "ai": null,
+   "discarded_keys": [],
+   "ms": null,
+   "tier": null,
+   "error": null,
+   "at": "2026-12-24T01:53:43.944Z",
+   "verdict": {
+    "category": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "brand": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "product": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "barcode": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_kcal": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_carb_g": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_sugar_g": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_protein_g": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_fat_g": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_sodium_mg": {
+     "raw": "na",
+     "policy": "na"
+    }
+   },
+   "db_top3": null
+  },
+  {
+   "id": "1798077224162-edqyz",
+   "file": "6C43AB8E-3329-4210-976E-2254568A2C2F.jpeg",
+   "real": false,
+   "tag": "포장 앞면",
+   "truth": {
+    "category": "",
+    "brand": "",
+    "product": "",
+    "barcode": "",
+    "label_kcal": "",
+    "label_carb_g": "",
+    "label_sugar_g": "",
+    "label_protein_g": "",
+    "label_fat_g": "",
+    "label_sodium_mg": "",
+    "label_basis": ""
+   },
+   "visible": {
+    "brand": false,
+    "product": false,
+    "barcode": false,
+    "label": false
+   },
+   "ai": null,
+   "discarded_keys": [],
+   "ms": null,
+   "tier": null,
+   "error": null,
+   "at": "2026-12-24T01:53:44.162Z",
+   "verdict": {
+    "category": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "brand": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "product": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "barcode": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_kcal": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_carb_g": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_sugar_g": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_protein_g": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_fat_g": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_sodium_mg": {
+     "raw": "na",
+     "policy": "na"
+    }
+   },
+   "db_top3": null
+  },
+  {
+   "id": "1798077224260-70u3y",
+   "file": "F7FACE7A-D157-475F-BAFB-4327FECBF2AA.jpeg",
+   "real": false,
+   "tag": "포장 앞면",
+   "truth": {
+    "category": "",
+    "brand": "",
+    "product": "",
+    "barcode": "",
+    "label_kcal": "",
+    "label_carb_g": "",
+    "label_sugar_g": "",
+    "label_protein_g": "",
+    "label_fat_g": "",
+    "label_sodium_mg": "",
+    "label_basis": ""
+   },
+   "visible": {
+    "brand": false,
+    "product": false,
+    "barcode": false,
+    "label": false
+   },
+   "ai": null,
+   "discarded_keys": [],
+   "ms": null,
+   "tier": null,
+   "error": null,
+   "at": "2026-12-24T01:53:44.260Z",
+   "verdict": {
+    "category": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "brand": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "product": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "barcode": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_kcal": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_carb_g": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_sugar_g": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_protein_g": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_fat_g": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_sodium_mg": {
+     "raw": "na",
+     "policy": "na"
+    }
+   },
+   "db_top3": null
+  },
+  {
+   "id": "1798077224454-q7ney",
+   "file": "IMG_8314.jpeg",
+   "real": false,
+   "tag": "포장 앞면",
+   "truth": {
+    "category": "",
+    "brand": "",
+    "product": "",
+    "barcode": "",
+    "label_kcal": "",
+    "label_carb_g": "",
+    "label_sugar_g": "",
+    "label_protein_g": "",
+    "label_fat_g": "",
+    "label_sodium_mg": "",
+    "label_basis": ""
+   },
+   "visible": {
+    "brand": false,
+    "product": false,
+    "barcode": false,
+    "label": false
+   },
+   "ai": null,
+   "discarded_keys": [],
+   "ms": null,
+   "tier": null,
+   "error": null,
+   "at": "2026-12-24T01:53:44.454Z",
+   "verdict": {
+    "category": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "brand": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "product": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "barcode": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_kcal": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_carb_g": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_sugar_g": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_protein_g": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_fat_g": {
+     "raw": "na",
+     "policy": "na"
+    },
+    "label_sodium_mg": {
+     "raw": "na",
+     "policy": "na"
+    }
+   },
+   "db_top3": null
+  }
+ ]
+}

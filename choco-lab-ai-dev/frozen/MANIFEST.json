@@ -1,0 +1,31 @@
+{
+ "created": "2026-12-24",
+ "purpose": "확장 개발 착수 전 기존 시스템 동결본. 이 파일들은 수정하지 않는다.",
+ "files": [
+  {
+   "path": "choco-lab-ai-dev/frozen/choco-lab-ai.v2-frozen.html",
+   "desc": "현재 동작 버전(v2) 동결본",
+   "bytes": 83329,
+   "lines": 411,
+   "sha256": "f9121c6d7fd1a2df825e6c22f6ac24514e2f234b51f4b4094f6868c3938fd410",
+   "md5": "c8a132bfb7924a71116e0e3eaf04cc57"
+  },
+  {
+   "path": "choco-lab-ai-dev/golden/legacy-app.pre-reliability.html",
+   "desc": "데이터 신뢰성 개선 이전 버전(구버전 저장 형식 시험용)",
+   "bytes": 69069,
+   "lines": 354,
+   "sha256": "36c6bf01e518738405bf0f87ffc9cc5d18241ff33bc24b14269b0f1c3333e48b",
+   "md5": "62cd045c1fe155bc2d2996775820b45e"
+  },
+  {
+   "path": "choco-lab-ai.html",
+   "desc": "운영 파일(동결 시점의 내용. 확장 개발 중에는 이 파일만 바뀔 수 있음)",
+   "bytes": 83329,
+   "lines": 411,
+   "sha256": "f9121c6d7fd1a2df825e6c22f6ac24514e2f234b51f4b4094f6868c3938fd410",
+   "md5": "c8a132bfb7924a71116e0e3eaf04cc57"
+  }
+ ],
+ "frozen_equals_production_at_freeze": true
+}

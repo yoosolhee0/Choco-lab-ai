@@ -1,0 +1,2 @@
+c8a132bfb7924a71116e0e3eaf04cc57  frozen/choco-lab-ai.v2-frozen.html
+62cd045c1fe155bc2d2996775820b45e  golden/legacy-app.pre-reliability.html

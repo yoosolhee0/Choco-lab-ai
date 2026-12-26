@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHOCO SCAN — 초코볼 사진 영양 분석</title>
+<meta name="claude:search" content="초코볼 사진 한 장을 올리면 AI가 제품을 식별하고 등록된 영양 DB와 연결해 열량·탄수화물·당류·단백질·지방을 분석합니다. 식별은 AI 추정이며 영양 수치는 등록 DB 값만 사용합니다.">
+<style>/*CSS*/</style>
+</head>
+<body>
+<h1>CHOCO SCAN</h1>
+<p class="sub">초코볼 사진 한 장 → AI가 제품 식별 → 등록 영양 DB 연결 → 영양 분석. 제품명 입력이나 정답 선택은 필요 없습니다.</p>
+
+<section class="card" id="upbox">
+<div id="emptydb" class="ban mid" hidden><b>등록된 제품이 없습니다.</b><div class="note">영양 분석은 등록된 제품 DB의 값만 사용합니다. 먼저 아래 버튼으로 제품을 등록해 주세요.</div><button id="b_preset0" class="pri">내 제품 3종 등록(닥터유·카쿠볼·몰트초코볼)</button></div>
+<label class="btn big pri">📷 사진 찍기<input type="file" id="f_cam" accept="image/*" capture="environment"></label>
+<label class="btn big">🖼 앨범에서 고르기<input type="file" id="f_pick" accept="image/*" multiple></label>
+<div class="row"><label class="btn big">▮▮ 바코드 사진 읽기<input type="file" id="f_bc" accept="image/*" capture="environment"></label></div>
+<div class="row"><label class="btn big">📋 성분표 사진 읽기<input type="file" id="f_lab" accept="image/*" capture="environment"></label></div>
+<div class="row"><input id="bc_num" type="text" inputmode="numeric" placeholder="바코드 숫자 직접 입력" style="font-size:16px"><button id="b_bcgo">번호로 찾기</button></div>
+<div class="note">바코드는 사진 AI 없이 앱 안에서 읽고, 번호가 등록 제품의 바코드와 같을 때만 영양정보를 보여 줍니다.</div>
+<div class="note">포장지 없이 찍은 초코볼 외형 사진도 분석합니다. 사진은 이 기기에만 저장되며, 분석을 위해 Claude에게만 전달됩니다.</div>
+</section>
+<div id="toast" class="card" hidden></div>
+<div id="results"></div>
+
+<details class="card" id="dbbox"><summary>제품 영양 DB 관리</summary>
+<div class="note">여기서 등록한 제품의 영양 값만 분석에 사용됩니다. 빈 칸은 0이 아니라 "정보 없음"으로 저장됩니다.</div>
+<button id="b_preset" class="pri">내 제품 3종 등록(닥터유·카쿠볼·몰트초코볼)</button>
+<h3>제품 직접 등록</h3><div class="grid" id="pform"></div>
+<button id="pf_save" class="pri">제품 저장</button><span class="note" id="pf_msg"></span>
+<h3>식약처 영양성분 CSV 가져오기 (공공데이터포털 파일)</h3>
+<div class="note">① 공공데이터포털에서 "전국통합식품영양성분정보(가공식품)표준데이터" CSV를 PC에서 내려받습니다. ② 여기서 파일을 고르고 "미리보기"를 누릅니다. ③ 결과를 확인한 뒤 "등록하기"를 누릅니다. 값은 파일에 적힌 그대로만 저장되고, 이미 있는 제품은 덮어쓰지 않습니다.</div>
+<label class="btn">식약처 CSV 선택<input type="file" id="f_mf" accept=".csv,text/csv"></label>
+<div class="grid"><div><label>파일을 내려받은 날(수집일)</label><input type="date" id="mf_date"></div><div><label>이름·분류에 들어갈 글자(쉼표로 구분)</label><input type="text" id="mf_kw"></div></div>
+<label class="row" style="min-height:44px"><input type="checkbox" id="mf_ball"> 이름에 "볼/ball"이 들어간 제품만</label>
+<button id="b_mfprev" class="pri">미리보기</button><div class="note" id="mf_info"></div><div id="mf_prev"></div>
+<h3>CSV 가져오기</h3>
+<div class="note"><b>바코드 연결 CSV</b> — 바코드번호와 품목보고번호(또는 제품명)가 있는 파일로 등록 제품에 바코드를 연결합니다. 없는 제품은 새로 만들지 않고, 이미 있는 바코드는 덮어쓰지 않습니다.</div>
+<label class="btn">바코드 파일<input type="file" id="f_bcl"></label><button id="b_bclprev" class="pri">미리보기</button><div class="note" id="bcl_info"></div><div id="bcl_prev"></div>
+<label class="btn">파일 선택<input type="file" id="f_csv"></label><button id="b_tpl">CSV 템플릿 받기</button><button id="b_pexp">제품 목록 내보내기</button>
+<textarea id="csvtxt" placeholder="CSV 내용을 붙여넣으세요(첫 줄은 열 이름)"></textarea><button id="b_paste">붙여넣은 내용 가져오기</button><div class="note" id="impinfo"></div>
+<h3>등록된 제품 <span id="pcount"></span></h3><input type="text" id="plsearch" placeholder="제품 검색(이름·제조사·바코드)"><div id="plist"></div></details>
+
+<details class="card" id="setbox"><summary>설정·하루 목표(선택)</summary>
+<div class="grid"><div><label>하루 열량 목표 kcal</label><input type="text" inputmode="decimal" id="s_tkcal"></div><div><label>하루 당류 목표 g</label><input type="text" inputmode="decimal" id="s_tsugar"></div><div><label>하루 단백질 목표 g</label><input type="text" inputmode="decimal" id="s_tprotein"></div></div>
+<div class="note">목표를 비우면 "하루 목표 대비" 계산을 하지 않습니다.</div>
+<div class="grid"><div><label>자동 연결 최소 신뢰도(이 값 미만이면 미확인)</label><input type="number" id="s_thr" min="0.1" max="1" step="0.05"></div><div><label>"높음"으로 표시하는 신뢰도</label><input type="number" id="s_hi" min="0.1" max="1" step="0.05"></div></div>
+<button id="b_clear">모든 사진·기록 삭제</button></details>
+
+<details class="card" id="vbox"><summary>검증 모드 (개발용)</summary>
+<label class="row" style="min-height:44px"><input type="checkbox" id="s_verify"> 검증 모드 켜기 — 사진 카드에 "실제 제품 사진" 표시와 정답 제품 선택이 나타납니다(일반 사용에는 필요 없음)</label>
+<div id="vstats"></div><button id="b_json">검증 결과 JSON 내보내기</button></details>
+
+<div id="dlg"><div class="box"><p id="dmsg"></p><button id="dok" class="pri">확인</button><button id="dno">취소</button></div></div>
+<script>
+/*LIB*/
+</script>
+<script>
+/*JS*/
+</script>
+</body>
+</html>
